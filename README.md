@@ -20,7 +20,9 @@
 >
 > **Early and experimental:** Box3D itself is v0.1.0 and this binding is young.
 > Expect rough edges and API churn; it is a starting point to build on, not a
-> production dependency. The delivery target is Windows x86_64, release-only.
+> production dependency. The current delivery targets Windows x86_64
+> (release-only) and Linux x86_64 (addon build); the demo is also exported for
+> threaded Web. Android and macOS are not included.
 
 **[Box3D](https://github.com/erincatto/box3d)**, Erin Catto's 3D rigid-body
 physics engine, embedded in **[Redot 26.4](https://redotengine.org)** as a
@@ -127,9 +129,9 @@ The controls worth knowing straight away:
   **Redot Physics** or **Jolt**, which is the quickest way to see what the
   binding is actually doing.
 
-The demo runs on Windows x86_64; Linux build support is in progress. The
-browser, Android and macOS builds from the original binding are not part of
-this release.
+The demo runs on Windows x86_64, Linux (addon/project) and threaded Web.
+Android and macOS builds from the original binding are not part of this
+release.
 
 ## Getting started
 
@@ -290,8 +292,9 @@ and joint.
 | Windows x86_64, standard | **Validated**; release-only distribution |
 | Windows x86_64, Mono editor | **Validated**: 1017/86 with debug and release DLL; known `EditorSettings` import diagnostic |
 | Windows x86_64, debug export | Deferred (no debug export template shipped) |
-| Linux x86_64 | Build workflow added; validation pending |
-| macOS, Android, Web | Deferred |
+| Linux x86_64 | Build and package validated; editor/export validation pending |
+| Web (threaded) | Demo exported; itch.io hosting provides COOP/COEP |
+| macOS, Android | Deferred |
 
 The debug DLL is included in the addon and is used by the editor. What is not
 shipped is a standalone debug **export** (the engine `template_debug` binary).
@@ -362,6 +365,20 @@ The Linux libraries are written to `demo/addons/box3d/bin/` as
 `libbox3d_redot.linux.template_debug.x86_64.so` and
 `libbox3d_redot.linux.template_release.x86_64.so`. The Linux package workflow
 is `.github/workflows/redot-linux-package.yml`.
+
+### Web
+
+Install Emscripten 4.0.11, then build the threaded release side module:
+
+```sh
+cd redot
+scons platform=web threads=yes target=template_release
+```
+
+The output is
+`demo/addons/box3d/bin/libbox3d_redot.web.template_release.wasm32.wasm`. Export
+the demo with the **Web Threaded** preset. The exported page requires COOP/COEP
+headers for `SharedArrayBuffer`; itch.io's HTML5 host provides them.
 
 ## If something goes wrong
 
