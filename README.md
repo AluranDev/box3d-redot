@@ -63,9 +63,9 @@ fork stays easy to sync with upstream.
   colliders and joints draw editor gizmos: a hinge shows its axis and limit
   arc before you ever press play.
 - **One addon package.** `addons/box3d/` contains the Windows x86_64 debug and
-  release libraries, icons and licenses. Unzip it next to your
-  `project.godot` and restart Redot. The debug library is what the editor
-  loads; exported games use the release library.
+  release libraries; the Linux package adds Linux x86_64 libraries, icons and
+  licenses. Unzip it next to your `project.godot` and restart Redot. The debug
+  library is what the editor loads; exported games use the release library.
 - **An 86-sample demo**: stacks, a ragdoll, a drivable car, joints, queries,
   determinism showcases and toys, organised by category, with a physics-engine
   selector that reruns any sample on Redot Physics or Jolt for side-by-side
@@ -127,8 +127,9 @@ The controls worth knowing straight away:
   **Redot Physics** or **Jolt**, which is the quickest way to see what the
   binding is actually doing.
 
-The demo runs on Windows x86_64 in this port. The browser, Android, macOS and
-Linux builds from the original binding are not part of this release.
+The demo runs on Windows x86_64; Linux build support is in progress. The
+browser, Android and macOS builds from the original binding are not part of
+this release.
 
 ## Getting started
 
@@ -289,7 +290,8 @@ and joint.
 | Windows x86_64, standard | **Validated**; release-only distribution |
 | Windows x86_64, Mono editor | **Validated**: 1017/86 with debug and release DLL; known `EditorSettings` import diagnostic |
 | Windows x86_64, debug export | Deferred (no debug export template shipped) |
-| Linux, macOS, Android, Web | Deferred |
+| Linux x86_64 | Build workflow added; validation pending |
+| macOS, Android, Web | Deferred |
 
 The debug DLL is included in the addon and is used by the editor. What is not
 shipped is a standalone debug **export** (the engine `template_debug` binary).
@@ -339,6 +341,27 @@ The libraries are written to `demo/addons/box3d/bin/`. Open `demo/` in Redot
 To use it in your own project, copy the whole `demo/addons/box3d/` folder into
 your project's `addons/` folder. The manifest's paths are relative to
 `res://addons/box3d/`, so nothing needs editing.
+
+### Linux
+
+Install the toolchain and SCons:
+
+```sh
+sudo apt install build-essential scons git
+```
+
+Build both targets from `redot/`:
+
+```sh
+cd redot
+scons platform=linux arch=x86_64 target=template_debug
+scons platform=linux arch=x86_64 target=template_release
+```
+
+The Linux libraries are written to `demo/addons/box3d/bin/` as
+`libbox3d_redot.linux.template_debug.x86_64.so` and
+`libbox3d_redot.linux.template_release.x86_64.so`. The Linux package workflow
+is `.github/workflows/redot-linux-package.yml`.
 
 ## If something goes wrong
 
