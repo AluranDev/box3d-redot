@@ -8,15 +8,13 @@ settings.ini
 CMakeUserPresets.json
 .cache/
 .idea/
-.claude/
-CLAUDE.md
 .tmp/
 .fetchcontent-cache/
 *.b3rec
 Superluminal/
 build-dp/
 
-# --- Godot GDExtension build (godot/) ---
+# --- Redot GDExtension build (redot/) ---
 # SCons / compiler intermediates (produced next to sources)
 *.os
 *.obj
@@ -30,18 +28,18 @@ build-dp/
 *.gen.h
 .sconsign.dblite
 compile_commands.json
-godot/build_log.txt
-godot/msvc_capture.log
+redot/build_log.txt
+redot/msvc_capture.log
 
 # Compiled extension libraries (build them with scons)
 *.dll
 *.so
 *.dylib
-# macOS frameworks (built by .github/workflows/godot-macos.yml); the binary
+# macOS frameworks are not part of this release; the binary
 # inside has no extension, so the folder is ignored whole.
 *.framework/
 ~*.dll
-# Godot hot-reload temp copies of reloadable extensions
+# Redot hot-reload temp copies of reloadable extensions
 ~*.dll*
 *.TMP
 *.tmp
@@ -52,22 +50,39 @@ godot/msvc_capture.log
 /web/
 /webfast/
 
-# Exported Android packages (rebuild with: godot --headless --path godot/demo \
+# Exported Android packages (rebuild with: redot --headless --path redot/demo \
 # --export-debug "Android" ../../dist/box3d-demo-android.apk). ~60 MB each, not
 # worth tracking.
 *.apk
 *.aab
 *.idsig
 
-# Godot editor cache
-godot/demo/.godot/
+# Redot editor cache
+redot/demo/.godot/
 
 # Throwaway physics-engine override written by tools/compare.sh (see
 # compare/README.md). Removed automatically after each run; ignored so a stray
 # one can never be committed and alter the demo's physics backend.
-godot/demo/override.cfg
+redot/demo/override.cfg
 
 # upstream sync 2026-09-18
 *.zip
 dist/
-godot/build_logs/
+redot/build_logs/
+
+# Redot port: local configuration and development-only artifacts.
+.redot.local.json
+/artifacts/
+__pycache__/
+*.pyc
+
+# Internal reports, QA harness, local launchers and upstream dev scripts.
+/docs/redot-port/
+/tools/redot-port/t05/
+/tools/redot-port/engine/
+/tools/redot-port/Open-Redot.ps1
+/tools/redot-port/REDOT-LOCAL.md
+/tools/redot-port/Run-Process.ps1
+/tools/redot-port/job_process.py
+/tools/redot-port/RedotEnvironment.ps1
+/redot/tools/

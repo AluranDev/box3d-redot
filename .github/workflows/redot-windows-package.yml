@@ -1,0 +1,58 @@
+name: Redot Windows release-only package
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  build-package-inspect:
+    runs-on: windows-2022
+    timeout-minutes: 45
+    steps:
+      - name: Checkout pinned action and submodule
+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          submodules: recursive
+      - name: Set up Python 3.12.6
+        uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065
+        with:
+          python-version: '3.12.6'
+      - name: Install pinned SCons
+        run: python -m pip install scons==4.8.1
+      - name: Verify pinned bindings
+        shell: pwsh
+        run: |
+          $actual = (git -C redot/redot-cpp rev-parse HEAD).Trim()
+          if ($actual -ne 'ef6e110918198417521d87335a1bb9d883f5a5a4') { throw "Unexpected redot-cpp commit $actual" }
+      - name: Map build paths
+        shell: pwsh
+        run: |
+          $root = (Get-Location).Path.Replace('\','/')
+          $path = 'redot/SConstruct'
+          $text = Get-Content -LiteralPath $path -Raw
+          $marker = 'env = SConscript("redot-cpp/SConstruct")'
+          if (-not $text.Contains($marker)) { throw 'SConstruct marker missing' }
+          $addition = "`nenv.Append(CCFLAGS=[`"/experimental:deterministic`", `"/pathmap:$root=.`"])"
+          Set-Content -LiteralPath $path -Value $text.Replace($marker, $marker + $addition) -Encoding utf8
+      - name: Build debug and release
+        shell: pwsh
+        run: |
+          Push-Location redot
+          try {
+            foreach ($target in @('template_debug', 'template_release')) {
+              python -m SCons platform=windows arch=x86_64 target=$target -j4
+              if ($LASTEXITCODE -ne 0) { throw "Build failed: $target" }
+            }
+          } finally { Pop-Location }
+      - name: Package
+        run: python tools/redot-port/package/package_windows.py --output artifacts/t07-ci/packages
+      - name: Extract and inspect
+        run: python tools/redot-port/package/inspect_windows.py --packages artifacts/t07-ci/packages --output artifacts/t07-ci/inspection
+      - name: Scan addon package
+        run: python tools/redot-port/package/check_windows_distribution.py artifacts/t07-ci/inspection/extracted/box3d-windows-addon --output artifacts/t07-ci/scanner-addon.json
+      - name: Scan demo package
+        run: python tools/redot-port/package/check_windows_distribution.py artifacts/t07-ci/inspection/extracted/box3d-windows-demo --output artifacts/t07-ci/scanner-demo.json
+      - name: Upload package evidence
+        uses: actions/upload-artifact@v4
+        with:
+          name: redot-windows-release-only-package
+          path: artifacts/t07-ci

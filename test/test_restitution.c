@@ -900,8 +900,7 @@ static OvershootResult MeasureOvershoot( bool continuous )
 // a tolerance question: the free height makes the cube tilt, the next landing is a deep corner impact
 // at 14 m/s, and energy reaches 159 percent with the cube spinning at 26 rad/s. Lowering the safety
 // factor is the fix and the sample does that; the discrete run is kept to pin what happens when it is
-// left alone, and because its speed ratio is what caught the real bug. Details in
-// .claude/same_step_restitution.md.
+// left alone, and because its speed ratio is what caught the real bug.
 static int OvershootTest( void )
 {
 	const float dropHeight = 10.0f;

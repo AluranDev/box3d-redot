@@ -1,0 +1,244 @@
+{
+  "identities": [
+    {
+      "exe_sha256": "b42e0c23640f4771d78d58dd972f17f4a9d355863f86f2254f932b437e918cbc",
+      "source": "Redot windows-template artifact 13237594210, run 41653043468, commit 82c6c949656f8af31a37e0381048beb381fcbb27; export A7",
+      "source_url": "https://api.github.com/repos/Redot-Engine/redot-engine/actions/artifacts/13237594210",
+      "review": "Reviewed upstream metadata disposition (A7)",
+      "inventory": [
+        {
+          "encoding": "ascii",
+          "offset": 75225728,
+          "match_hex": "433a5c55736572735c72756e6e657261646d696e5c",
+          "context_sha256": "161c7a4efc934db6adcb89b3bed61d3e928aa1bee57fdba5047e063c84e611e1",
+          "classification": "upstream_build_metadata"
+        },
+        {
+          "encoding": "ascii",
+          "offset": 75227920,
+          "match_hex": "433a5c55736572735c72756e6e657261646d696e5c",
+          "context_sha256": "b34e04179ca58b7b9eba3e3eebfbcd4f46e816b6f392a50d284e2893359d2429",
+          "classification": "upstream_build_metadata"
+        },
+        {
+          "encoding": "ascii",
+          "offset": 75228232,
+          "match_hex": "433a5c55736572735c72756e6e657261646d696e5c",
+          "context_sha256": "e31b16e9e9b524238ab8c573f8a90a536cdb90a5a0e7281b225bd5eb648e8628",
+          "classification": "upstream_build_metadata"
+        },
+        {
+          "encoding": "ascii",
+          "offset": 75228440,
+          "match_hex": "433a5c55736572735c72756e6e657261646d696e5c",
+          "context_sha256": "b10d9bd181854d955ce83a6a83e2b198f2d2edfbca627ef6268ce88bbd62da30",
+          "classification": "upstream_build_metadata"
+        },
+        {
+          "encoding": "ascii",
+          "offset": 75228648,
+          "match_hex": "433a5c55736572735c72756e6e657261646d696e5c",
+          "context_sha256": "040a3bd851a975f339c5028fd6a1eb23184d4995a71b26ebb26d1995344e7ea5",
+          "classification": "upstream_build_metadata"
+        },
+        {
+          "encoding": "ascii",
+          "offset": 75229616,
+          "match_hex": "433a5c55736572735c72756e6e657261646d696e5c",
+          "context_sha256": "8cbe996d5a88493b62609d80eb5d786e6def20fdc655b904642406a3b13f870a",
+          "classification": "upstream_build_metadata"
+        },
+        {
+          "encoding": "ascii",
+          "offset": 75229760,
+          "match_hex": "433a5c55736572735c72756e6e657261646d696e5c",
+          "context_sha256": "f4e81b3c379d1cb3163966e1942446d4b029953496e4abd2e0b1368c885ebf6f",
+          "classification": "upstream_build_metadata"
+        },
+        {
+          "encoding": "ascii",
+          "offset": 75229968,
+          "match_hex": "433a5c55736572735c72756e6e657261646d696e5c",
+          "context_sha256": "1f1d557bdd5a94585a7e2350b296379e9044123855f22ddb35648badd83d47de",
+          "classification": "upstream_build_metadata"
+        },
+        {
+          "encoding": "ascii",
+          "offset": 75230488,
+          "match_hex": "433a5c55736572735c72756e6e657261646d696e5c",
+          "context_sha256": "4e081d8d8db7f8820a6d092340ab3bcfb082f1609d21b1815465096a4fa83436",
+          "classification": "upstream_build_metadata"
+        },
+        {
+          "encoding": "ascii",
+          "offset": 75230888,
+          "match_hex": "433a5c55736572735c72756e6e657261646d696e5c",
+          "context_sha256": "8b85d5c3dfdd6423358536281bc8ad28a372c940dd6898c176662964cfecb352",
+          "classification": "upstream_build_metadata"
+        },
+        {
+          "encoding": "ascii",
+          "offset": 75231408,
+          "match_hex": "433a5c55736572735c72756e6e657261646d696e5c",
+          "context_sha256": "ba719d88ebe8f88e0f2fc9d20f2d9cbd074d9ec707ca2cf16c80c7bd2debb9d8",
+          "classification": "upstream_build_metadata"
+        },
+        {
+          "encoding": "ascii",
+          "offset": 75237296,
+          "match_hex": "433a5c55736572735c72756e6e657261646d696e5c",
+          "context_sha256": "63088869c375d71ada8263fd5e0ec1ed15f10a5a7548f7ad875cba4c071f4a0e",
+          "classification": "upstream_build_metadata"
+        },
+        {
+          "encoding": "ascii",
+          "offset": 75244272,
+          "match_hex": "433a5c55736572735c72756e6e657261646d696e5c",
+          "context_sha256": "064a2bc2bf2c19f6ae114e0082f530b1ad02ea2d914f16cb16101a4fd436adc1",
+          "classification": "upstream_build_metadata"
+        },
+        {
+          "encoding": "ascii",
+          "offset": 75244512,
+          "match_hex": "433a5c55736572735c72756e6e657261646d696e5c",
+          "context_sha256": "38c18d98c4abb647a55ec7de81e67be6d95d42836e7e92601149bfd42b6ab30b",
+          "classification": "upstream_build_metadata"
+        },
+        {
+          "encoding": "ascii",
+          "offset": 75245130,
+          "match_hex": "433a5c55736572735c72756e6e657261646d696e5c",
+          "context_sha256": "516f5bf8dead2ce7a87f6e41cf33cddd85841ed2008ce80f2be90b616a56d56f",
+          "classification": "upstream_build_metadata"
+        },
+        {
+          "encoding": "ascii",
+          "offset": 67479109,
+          "match_hex": "2f686f6d652f636c69636b2c2f",
+          "context_sha256": "a564f9e1804e63c3b34433a5e3f11ca111566b2f46702820a0af9533e5d33e12",
+          "classification": "controller_false_positive"
+        }
+      ]
+    },
+    {
+      "exe_sha256": "4f50e2b78e0a72c7b3c67a3e352096b9016362750e37dcfe0a391c4ffd9b6388",
+      "source": "Redot windows-template artifact 15909358269, run 47464129559, commit 9ad6bae577754f583e730331817a16d9b98cd039; export A9",
+      "source_url": "https://api.github.com/repos/Redot-Engine/redot-engine/actions/artifacts/15909358269",
+      "review": "Reviewed upstream metadata disposition (A9)",
+      "inventory": [
+        {
+          "encoding": "ascii",
+          "offset": 74087264,
+          "match_hex": "433a5c55736572735c72756e6e657261646d696e5c",
+          "context_sha256": "2ac9fc86c476da5706dad0d9e02383ce4ef6584de287169a5ac35c1a342f261c",
+          "classification": "upstream_build_metadata"
+        },
+        {
+          "encoding": "ascii",
+          "offset": 74089456,
+          "match_hex": "433a5c55736572735c72756e6e657261646d696e5c",
+          "context_sha256": "69012b8c3918f25393d9512a750811fd5badf62d56bc592196d7e3b850a1ac25",
+          "classification": "upstream_build_metadata"
+        },
+        {
+          "encoding": "ascii",
+          "offset": 74089768,
+          "match_hex": "433a5c55736572735c72756e6e657261646d696e5c",
+          "context_sha256": "b251b5bf660e1f6908257dbd5fe2a2e0f7d098403de756242ea0a72a46b19cab",
+          "classification": "upstream_build_metadata"
+        },
+        {
+          "encoding": "ascii",
+          "offset": 74089976,
+          "match_hex": "433a5c55736572735c72756e6e657261646d696e5c",
+          "context_sha256": "33c0d0ef18ab0201ec90822d46b9486679497a3f57d1c676618da0c448cbe407",
+          "classification": "upstream_build_metadata"
+        },
+        {
+          "encoding": "ascii",
+          "offset": 74090184,
+          "match_hex": "433a5c55736572735c72756e6e657261646d696e5c",
+          "context_sha256": "41ee5296c922646838d8b542dbc1b698fb3c1ea6d12f3e919c6edb2f1886eed5",
+          "classification": "upstream_build_metadata"
+        },
+        {
+          "encoding": "ascii",
+          "offset": 74091152,
+          "match_hex": "433a5c55736572735c72756e6e657261646d696e5c",
+          "context_sha256": "f300c417cbce3ed63d8ecb5633efd975893a985fa45b259623c101ee80d78b1e",
+          "classification": "upstream_build_metadata"
+        },
+        {
+          "encoding": "ascii",
+          "offset": 74091296,
+          "match_hex": "433a5c55736572735c72756e6e657261646d696e5c",
+          "context_sha256": "17c4760d5f1bfc390acab32efce3f93007a17360b1db4fccda54498ef7a1edc3",
+          "classification": "upstream_build_metadata"
+        },
+        {
+          "encoding": "ascii",
+          "offset": 74091504,
+          "match_hex": "433a5c55736572735c72756e6e657261646d696e5c",
+          "context_sha256": "19dd4bc185653419f09f29d4b5b77f2785f83e538c17762be1906333f4852c0c",
+          "classification": "upstream_build_metadata"
+        },
+        {
+          "encoding": "ascii",
+          "offset": 74092024,
+          "match_hex": "433a5c55736572735c72756e6e657261646d696e5c",
+          "context_sha256": "0207b46d566bbf2df462cb322008de908bfc189482b8f2ea89d40d8c05b46b0b",
+          "classification": "upstream_build_metadata"
+        },
+        {
+          "encoding": "ascii",
+          "offset": 74092424,
+          "match_hex": "433a5c55736572735c72756e6e657261646d696e5c",
+          "context_sha256": "b6be010fbe6051f16f0c646d046462abce87585ca9446d4ce606c8aec0fa5ebc",
+          "classification": "upstream_build_metadata"
+        },
+        {
+          "encoding": "ascii",
+          "offset": 74092944,
+          "match_hex": "433a5c55736572735c72756e6e657261646d696e5c",
+          "context_sha256": "7147a32789b9da13e485a208106c7350d07f980a8495013c412348a0e7f12ab5",
+          "classification": "upstream_build_metadata"
+        },
+        {
+          "encoding": "ascii",
+          "offset": 74098832,
+          "match_hex": "433a5c55736572735c72756e6e657261646d696e5c",
+          "context_sha256": "7688ad9c40fcd8921541875aa89f55cf68ec3e694bf869ced0cf5cfb55958889",
+          "classification": "upstream_build_metadata"
+        },
+        {
+          "encoding": "ascii",
+          "offset": 74105808,
+          "match_hex": "433a5c55736572735c72756e6e657261646d696e5c",
+          "context_sha256": "864b6ecbdaee65f34ef7b54a14f462801db74d296c73f6edeb5ec7ff01d27d30",
+          "classification": "upstream_build_metadata"
+        },
+        {
+          "encoding": "ascii",
+          "offset": 74106048,
+          "match_hex": "433a5c55736572735c72756e6e657261646d696e5c",
+          "context_sha256": "7b31dc8c61067f0fe59e4d104f681abfb966bd26d1617980cb41dfbc710c06d6",
+          "classification": "upstream_build_metadata"
+        },
+        {
+          "encoding": "ascii",
+          "offset": 74106666,
+          "match_hex": "433a5c55736572735c72756e6e657261646d696e5c",
+          "context_sha256": "bc5059e418102f33d993d790b75e3fddaac1ba614178fb91f903987f30e8ab24",
+          "classification": "upstream_build_metadata"
+        },
+        {
+          "encoding": "ascii",
+          "offset": 66415397,
+          "match_hex": "2f686f6d652f636c69636b2c2f",
+          "context_sha256": "a564f9e1804e63c3b34433a5e3f11ca111566b2f46702820a0af9533e5d33e12",
+          "classification": "controller_false_positive"
+        }
+      ]
+    }
+  ]
+}
