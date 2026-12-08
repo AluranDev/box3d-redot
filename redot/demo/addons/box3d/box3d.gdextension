@@ -17,6 +17,8 @@ windows.release.x86_64 = "res://addons/box3d/bin/libbox3d_redot.windows.template
 linux.debug.x86_64 = "res://addons/box3d/bin/libbox3d_redot.linux.template_debug.x86_64.so"
 linux.release.x86_64 = "res://addons/box3d/bin/libbox3d_redot.linux.template_release.x86_64.so"
 
+web.release.threads.wasm32 = "res://addons/box3d/bin/libbox3d_redot.web.template_release.wasm32.wasm"
+
 ; Scene-dock / create-dialog icons for the extension's node types, one 16x16
 ; SVG per class. Redot resolves these against res://, so they live inside the
 ; project rather than beside the sources -- copying bin/ into another project

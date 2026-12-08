@@ -30,7 +30,7 @@ for line in lines:
         continue
     if section and line.startswith('['):
         section = False
-    if section and re.match(r'^\s*windows\.', line):
+    if section and re.match(r'^\s*(windows|macos|android|web)\.', line):
         continue
     new.append(line)
 manifest = ''.join(new)
