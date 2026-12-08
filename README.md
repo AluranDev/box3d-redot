@@ -109,6 +109,8 @@ fork stays easy to sync with upstream.
 
 ## Demo
 
+**Play in the browser:** https://aluran.itch.io/box3d-redot
+
 The demo is a Redot project. Open `redot/demo/project.godot` in Redot 26.4
 alpha, let it import once, and press **F5**. It opens on the first sample; the
 **Samples** button in the top bar drops down the full list, grouped by category
