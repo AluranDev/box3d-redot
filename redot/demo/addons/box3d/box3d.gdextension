@@ -1,7 +1,7 @@
 ; Build identity. Redot ignores this section; people and scripts read it.
 [box3d]
 
-version = "0.6.0"
+version = "0.1.0"
 
 [configuration]
 

@@ -3633,7 +3633,7 @@ func _add_web_notice() -> void:
 	link.add_theme_font_size_override("font_size", 15)
 	link.focus_mode = Control.FOCUS_NONE
 	link.pressed.connect(func() -> void:
-		OS.shell_open("https://github.com/AluranDev/box3d-redot#getting-started"))
+		OS.shell_open("https://github.com/AluranDev/box3d-redot/releases"))
 	row.add_child(link)
 
 	var close := Button.new()
