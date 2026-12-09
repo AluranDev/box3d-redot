@@ -143,8 +143,8 @@ static func spawn_kinematic_sphere(world, pos: Vector3, radius: float) -> Node3D
 ## Box3D gets upstream's motor joint. The native side gets a bare anchor node
 ## instead, driven by drive_grab() below, because NEITHER native joint reproduces
 ## this: Redot has no motor joint, and Generic6DOFJoint3D's linear springs are
-## the one 6DOF feature whose behaviour differs between Redot Physics and Jolt
-## (stiffness is not in hertz on either, and Redot Physics' spring flags are
+## the one 6DOF feature whose behaviour differs between Godot Physics and Jolt
+## (stiffness is not in hertz on either, and Godot Physics' spring flags are
 ## unreliable), so a spring joint would feel like a different tool per engine.
 ## A soft point constraint applied as an impulse is identical on both, uses the
 ## same hertz/damping numbers as Box3D, and pivots off-centre grabs the same way

@@ -33,7 +33,7 @@ const ACCENTS := {
 
 const TITLES := {
 	"box3d": "Box3D",
-	"redot": "Redot Physics",
+	"redot": "Godot Physics",
 	"jolt": "Jolt Physics",
 }
 
@@ -319,13 +319,13 @@ func _identify_native() -> String:
 	if _dynamic <= 0:
 		return ""  # nothing to probe with; stay honest rather than guess
 	# All three counters, not just active objects: a scene that has already
-	# settled reports 0 awake bodies under Redot Physics too, but keeps a live
+	# settled reports 0 awake bodies under Godot Physics too, but keeps a live
 	# collision-pair count. Under Jolt every one of them is 0 always.
 	var signals := 0
 	signals += PhysicsServer3D.get_process_info(PhysicsServer3D.INFO_ACTIVE_OBJECTS)
 	signals += PhysicsServer3D.get_process_info(PhysicsServer3D.INFO_COLLISION_PAIRS)
 	signals += PhysicsServer3D.get_process_info(PhysicsServer3D.INFO_ISLAND_COUNT)
-	return "Redot Physics" if signals > 0 else "Jolt Physics"
+	return "Godot Physics" if signals > 0 else "Jolt Physics"
 
 
 func _check_engine() -> void:

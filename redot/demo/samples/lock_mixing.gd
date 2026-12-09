@@ -30,6 +30,6 @@ var camera_look_at := Vector3.ZERO
 
 
 func rig_notes() -> Array:
-	return ["Redot Physics and Jolt lock axes per body too (axis_lock_*), but a "
+	return ["Godot Physics and Jolt lock axes per body too (axis_lock_*), but a "
 			+ "dynamic body with every axis locked is not the same object there as "
 			+ "Box3D's immovable dynamic body, so pushes on the 'full' cube can differ."]

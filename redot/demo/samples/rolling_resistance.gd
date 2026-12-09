@@ -28,5 +28,5 @@ var camera_look_at := Vector3(0.0, 7.5, 0.0)
 
 
 func rig_notes() -> Array:
-	return ["Redot Physics and Jolt have no rolling resistance, so on those engines "
+	return ["Godot Physics and Jolt have no rolling resistance, so on those engines "
 			+ "every ball and capsule rolls the same distance instead of stopping in order."]

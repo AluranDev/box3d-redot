@@ -379,7 +379,7 @@ static func menu_category_label(category: String, current: bool) -> String:
 const ENGINE_IDS := ["box3d", "redot", "jolt"]
 const ENGINE_TITLES := {
 	"box3d": "Box3D",
-	"redot": "Redot Physics",
+	"redot": "Godot Physics",
 	"jolt": "Jolt Physics",
 }
 ## Values for physics/3d/physics_engine. The exact strings matter and are easy
@@ -634,7 +634,7 @@ func _ready() -> void:
 	# Engine selector: same shell, different solver underneath.
 	_engine_option.focus_mode = Control.FOCUS_NONE
 	_engine_option.add_item("Box3D")
-	_engine_option.add_item("Redot Physics")
+	_engine_option.add_item("Godot Physics")
 	_engine_option.add_item("Jolt Physics")
 	_engine_option.select(ENGINE_IDS.find(_engine))
 	_engine_option.item_selected.connect(_on_engine_selected)
@@ -988,13 +988,13 @@ func _identify_native() -> String:
 	if _native_dynamic <= 0 and not _any_live_dynamic():
 		return ""  # nothing to probe with; stay honest rather than guess
 	# All three counters, not just active objects: a scene that has already
-	# settled reports 0 awake bodies under Redot Physics too, but keeps a live
+	# settled reports 0 awake bodies under Godot Physics too, but keeps a live
 	# collision-pair count. Under Jolt every one of them is 0 always.
 	var signals := 0
 	signals += PhysicsServer3D.get_process_info(PhysicsServer3D.INFO_ACTIVE_OBJECTS)
 	signals += PhysicsServer3D.get_process_info(PhysicsServer3D.INFO_COLLISION_PAIRS)
 	signals += PhysicsServer3D.get_process_info(PhysicsServer3D.INFO_ISLAND_COUNT)
-	return "Redot Physics" if signals > 0 else "Jolt Physics"
+	return "Godot Physics" if signals > 0 else "Jolt Physics"
 
 
 func _any_live_dynamic() -> bool:
@@ -1746,7 +1746,7 @@ func _apply_sample_size() -> void:
 ## mouse grab joint are all ordinary Box3D mutations of the recorded world, and
 ## world mutations are exactly what the stream is made of.
 ##
-## The section is Box3D-only. Redot Physics and Jolt have no recording API to
+## The section is Box3D-only. Godot Physics and Jolt have no recording API to
 ## port, so on those engines it goes away entirely rather than offering buttons
 ## that would have to explain themselves.
 func _build_record_section() -> void:
@@ -2640,7 +2640,7 @@ func _set_box3d_rows_visible(on: bool) -> void:
 	# The debug shells are drawn by the Box3D world itself; there is nothing
 	# behind the toggle on a native engine.
 	_debug_toggle.visible = on
-	# Same for recording: Redot Physics and Jolt have no equivalent to bind, so
+	# Same for recording: Godot Physics and Jolt have no equivalent to bind, so
 	# the whole section goes rather than explaining an absence.
 	if _record_box != null:
 		_record_box.visible = on
@@ -3212,7 +3212,7 @@ func _load(path: String, sample_name: String, keep_camera := false) -> void:
 
 # --- Native engines: the same sample, rebuilt for another solver -------------
 
-## Build one sample for Redot Physics or Jolt.
+## Build one sample for Godot Physics or Jolt.
 ##
 ## RigExtract reads the authored scene into a backend-neutral description --
 ## PackedScene.instantiate() runs _init only, so no Box3DWorld is created and no

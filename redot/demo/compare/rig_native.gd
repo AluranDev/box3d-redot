@@ -13,7 +13,7 @@ extends RefCounted
 ##
 ##   mass       Redot has no density anywhere and no shape-volume API, so mass
 ##              is integrated here from the shape set (r6 section 4).
-##   inertia    Redot Physics approximates capsule, cylinder, convex-hull and
+##   inertia    Godot Physics approximates capsule, cylinder, convex-hull and
 ##              concave inertia from the shape AABB -- its own source says
 ##              "use bad AABB approximation" -- while Jolt is exact. Both
 ##              honour an explicit RigidBody3D.inertia plus a custom centre of
@@ -243,8 +243,8 @@ static func _apply_dynamics(rb: RigidBody3D, b: Dictionary, props: Array,
 				+ "not weigh what Box3D says it weighs", body_name)
 		return
 	rb.mass = mass
-	# Setting all three explicitly is the only way Redot Physics, Jolt and Box3D
-	# agree: Redot Physics then skips its AABB estimate, and Jolt overwrites its
+	# Setting all three explicitly is the only way Godot Physics, Jolt and Box3D
+	# agree: Godot Physics then skips its AABB estimate, and Jolt overwrites its
 	# exact diagonal whenever any inertia component is positive.
 	rb.center_of_mass_mode = RigidBody3D.CENTER_OF_MASS_MODE_CUSTOM
 	rb.center_of_mass = mp["com"]

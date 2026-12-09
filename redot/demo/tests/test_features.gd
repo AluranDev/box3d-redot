@@ -7476,7 +7476,7 @@ func _test_shell_recorder() -> void:
 	_check("arming without a world is refused", not rec.start(null, "None", 0))
 
 	# A NativeWorld-shaped node (no start_recording) must be refused rather than
-	# erroring: that is what keeps the section honest on Redot Physics and Jolt.
+	# erroring: that is what keeps the section honest on Godot Physics and Jolt.
 	var not_a_world := Node3D.new()
 	add_child(not_a_world)
 	_check("arming on a world with no recording API is refused",

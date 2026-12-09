@@ -458,7 +458,7 @@ class RedotPhysicsFeed extends NativeFeed:
 		}
 
 	func engine_name() -> String:
-		return "Redot Physics"
+		return "Godot Physics"
 
 	func flame_rows() -> PackedInt32Array:
 		# Before the feed settles rows() is empty, so quoting row indices into it
@@ -592,7 +592,7 @@ static var _tap_tried := false
 ## Native runs dispatch on the server that is ACTUALLY live, not on the
 ## requested name: physics/3d/physics_engine is read once at startup and cannot
 ## be changed afterwards, so a launcher whose override.cfg went missing would
-## otherwise paint a Jolt-shaped panel over Redot Physics numbers. The
+## otherwise paint a Jolt-shaped panel over Godot Physics numbers. The
 ## disagreement is warned about here and repeated in the feed's proof line.
 static func make(engine: String, world) -> ProfileFeed:
 	if engine == "box3d":
@@ -626,7 +626,7 @@ static func physics_engine_setting() -> String:
 static func native_engine_name() -> String:
 	if physics_engine_setting() == "Jolt Physics":
 		return "Jolt Physics"
-	return "Redot Physics"
+	return "Godot Physics"
 
 
 ## The single "servers" tap, registered at most once per process. Returns null

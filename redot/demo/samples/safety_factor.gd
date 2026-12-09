@@ -165,8 +165,8 @@ func set_sample_size(key: String, value: float) -> void:
 	_launch()
 
 
-## Redot Physics and Jolt rebuild the authored ground only: the box is made
+## Godot Physics and Jolt rebuild the authored ground only: the box is made
 ## in code, and neither engine has a per-body CCD safety factor to show.
 func rig_notes() -> Array:
-	return ["Redot Physics and Jolt have no per-body continuous collision "
+	return ["Godot Physics and Jolt have no per-body continuous collision "
 			+ "safety factor, so the drop this sample measures has no equivalent there."]

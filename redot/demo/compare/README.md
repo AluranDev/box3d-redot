@@ -5,7 +5,7 @@ behind a fixed camera and a recording-legible HUD, so three captures of the same
 sample line up and the only variable is the solver.
 
 - **Box3D** - this repo's GDExtension (`Box3DWorld` / `Box3DBody`).
-- **Redot Physics** - Redot's built-in server (registered as `GodotPhysics3D`).
+- **Godot Physics** - Redot's built-in server (registered as `GodotPhysics3D`).
 - **Jolt Physics** - the Jolt server bundled with Redot.
 
 This is deliberately a side project inside the repo. It reads the samples; it
@@ -122,7 +122,7 @@ statistics - so a number here means what it means there:
 `Box3DWorld.get_profile()` and `get_counters()`, which forward upstream's
 `b3World_GetProfile` / `b3World_GetCounters`.
 
-**Redot Physics and Jolt get one row.** This is not an oversight, and it is
+**Godot Physics and Jolt get one row.** This is not an oversight, and it is
 worth knowing before you pick an engine:
 
 > Both native engines *do* compute per-phase timings and emit them to the
@@ -210,7 +210,7 @@ nothing for the extractor to find. Fifteen of the samples now author no
 `Box3DBody` node at all (`bullet_vs_stack`, `class_ring`, `gear_lift`,
 `grid_mesh`, `hit_events`, `hollow_box`, `joint_grid`, `live_geometry`,
 `manifold`, `mesh_reflection`, `mesh_tile`, `overlap_world`, `rewind`,
-`sensor_hits`, `tile_floor`), and under Jolt or Redot Physics those come up
+`sensor_hits`, `tile_floor`), and under Jolt or Godot Physics those come up
 empty or ground-only. `barrel_spire` and `barrel_skyscraper` are the same
 case with a floor under them: the ground is authored, the 3000 barrels are
 built in `_ready()`, and both samples say so themselves through `rig_notes()`

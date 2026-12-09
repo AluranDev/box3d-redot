@@ -1,7 +1,7 @@
 class_name NativeWorld
 extends Node3D
 
-## Stand-in for Box3DWorld when a sample is running on Redot Physics or Jolt.
+## Stand-in for Box3DWorld when a sample is running on Godot Physics or Jolt.
 ##
 ## The demo shell is written against Box3DWorld: main.gd looks the world up as
 ## `get_node_or_null("Box3DWorld")` in seven places, and fly_camera.gd needs
@@ -21,8 +21,8 @@ extends Node3D
 ## a query facade, not an owner. Per-world gravity has no native equivalent, so
 ## the setter writes the space's gravity through PhysicsServer3D.
 
-## Which server is actually stepping: "Redot Physics" or "Jolt Physics".
-var engine_name := "Redot Physics"
+## Which server is actually stepping: "Godot Physics" or "Jolt Physics".
+var engine_name := "Godot Physics"
 
 var _gravity := Vector3(0, -9.8, 0)
 

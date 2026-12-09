@@ -4,7 +4,7 @@ extends RefCounted
 ## Reads an authored Box3D sample scene into a backend-neutral "Rig" (SPEC A):
 ## plain Dictionaries and Arrays describing bodies, shapes, joints and visuals,
 ## with no Box3D types left in the result, so a native builder can rebuild the
-## same scene on Redot Physics or Jolt.
+## same scene on Godot Physics or Jolt.
 ##
 ## The scene is instantiated but NEVER added to the tree. instantiate() runs
 ## _init only, so no Box3DWorld is created, no Box3DBody registers itself with a

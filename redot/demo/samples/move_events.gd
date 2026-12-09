@@ -68,5 +68,5 @@ func _refresh() -> void:
 
 
 func rig_notes() -> Array:
-	return ["Redot Physics and Jolt have no move-event list; the column is rebuilt "
+	return ["Godot Physics and Jolt have no move-event list; the column is rebuilt "
 			+ "and topples, but the readout is Box3D's."]

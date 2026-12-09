@@ -307,8 +307,8 @@ func _capsule_visual(node_name: String, origin: Vector3, a: Vector3, b: Vector3,
 	return mi
 
 
-## Redot Physics and Jolt have no per-body cast, overlap or mover queries.
+## Godot Physics and Jolt have no per-body cast, overlap or mover queries.
 func rig_notes() -> Array:
 	return ["This sample is Box3D's per-body query API (cast_ray, cast_shape, "
-			+ "overlaps_shape, collide_mover against one posed body); Redot Physics "
+			+ "overlaps_shape, collide_mover against one posed body); Godot Physics "
 			+ "and Jolt have no equivalent, so only the turning cylinder is rebuilt."]

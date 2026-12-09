@@ -27,7 +27,7 @@ extends Camera3D
 @export var grab_reel_step := 0.1  ## fraction of the grab distance per scroll notch
 
 ## Either a Box3DWorld or the NativeWorld stand-in (common/native_world.gd)
-## when a sample is running on Redot Physics or Jolt. Everything backend-
+## when a sample is running on Godot Physics or Jolt. Everything backend-
 ## specific the camera does with it goes through WorldOps.
 var _world: Node3D
 var _flying := false

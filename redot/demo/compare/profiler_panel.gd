@@ -3,7 +3,7 @@ extends Control
 
 ## The upstream box3d sample profiler ("Metrics" drawer, samples/sample.cpp),
 ## re-drawn as a Redot Control so the same numbers can be shown for Box3D,
-## Redot Physics and Jolt side by side.
+## Godot Physics and Jolt side by side.
 ##
 ## The statistics are cloned from upstream deliberately: a 512-tick ring, `now`
 ## as the mean of the last 10 ticks, `avg` over the whole live ring and a `max`

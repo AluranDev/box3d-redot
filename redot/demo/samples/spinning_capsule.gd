@@ -201,5 +201,5 @@ func set_sample_size(key: String, value: float) -> void:
 
 ## Measured claim not made: this only states what the engines lack.
 func rig_notes() -> Array:
-	return ["The capsule is built in code and Redot Physics and Jolt have no "
+	return ["The capsule is built in code and Godot Physics and Jolt have no "
 			+ "isotropic inertia tolerance (nor gyroscopic torque), so only the ground is rebuilt there."]

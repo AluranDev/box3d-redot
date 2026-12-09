@@ -193,5 +193,5 @@ func _overlay(overlay_name: String, mesh: ImmediateMesh, points: bool) -> MeshIn
 
 func rig_notes() -> Array:
 	return ["This sample runs Box3D's character mover queries by hand "
-			+ "(collide_mover, solve_planes); Redot Physics and Jolt have no plane solver, "
+			+ "(collide_mover, solve_planes); Godot Physics and Jolt have no plane solver, "
 			+ "so only the three static shapes are rebuilt."]

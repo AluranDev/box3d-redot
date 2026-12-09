@@ -1,7 +1,7 @@
 extends RigidBody3D
 
 ## The native twin of bomb.gd, attached by WorldOps._native_root_body when the
-## authored bomb is rebuilt for Redot Physics or Jolt. Same fuse, same blink,
+## authored bomb is rebuilt for Godot Physics or Jolt. Same fuse, same blink,
 ## same impact rule; the detonation goes through ExplosionFX.blast, whose
 ## native branch approximates Box3D's impulse-per-area explode.
 

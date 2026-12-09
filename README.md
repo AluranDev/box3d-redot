@@ -72,7 +72,7 @@ fork stays easy to sync with upstream.
   library is what the editor loads; exported games use the release library.
 - **An 86-sample demo**: stacks, a ragdoll, a drivable car, joints, queries,
   determinism showcases and toys, organised by category, with a physics-engine
-  selector that reruns any sample on Redot Physics or Jolt for side-by-side
+  selector that reruns any sample on Godot Physics or Jolt for side-by-side
   comparison.
 - **Buildable from source.** One SCons build produces the GDExtension; no
   prebuilt engine binary is required.
@@ -109,7 +109,7 @@ upstream changes it brings.
   Settings split into Sample, Physics, View and Tools tabs, and Rec / Replay on
   the top bar (F2 and F3).
 - Fixes: the length scale project setting now shows without Advanced
-  Settings, and switching Compare Engines to Jolt or Redot Physics no longer
+  Settings, and switching Compare Engines to Jolt or Godot Physics no longer
   logs a script error on most samples.
 
 ## Demo
@@ -135,7 +135,7 @@ The controls worth knowing straight away:
   swaps the ball for a fused bomb or a ragdoll.
 - The **Settings** button opens a panel on the right: solver tuning, debug
   draw, the recorder, and an engine selector that reruns the same sample on
-  **Redot Physics** or **Jolt**, which is the quickest way to see what the
+  **Godot Physics** or **Jolt**, which is the quickest way to see what the
   binding is actually doing.
 
 The demo runs on Windows x86_64, Linux (addon/project) and threaded Web.

@@ -9,7 +9,7 @@ extends Node3D
 ## (straight down for an unrotated emitter; tilt or rotate the node to fire
 ## sideways/"forward" instead) and are added to the nearest world ancestor --
 ## a Box3DWorld, or the NativeWorld stand-in when the engine selector rebuilt
-## the sample for Redot Physics / Jolt (main.gd carries this node across the
+## the sample for Godot Physics / Jolt (main.gd carries this node across the
 ## rebuild whole, script and exports included, because RigExtract has nothing
 ## to extract from a spawner).
 ##
@@ -137,7 +137,7 @@ func _spawn_native(world: Node3D) -> void:
 
 	var pos: Vector3 = world.global_transform.affine_inverse() * global_position
 	# A couple of centimetres of jitter: at fast rates consecutive balls
-	# overlap on the exact same line, and Redot Physics resolves a perfectly
+	# overlap on the exact same line, and Godot Physics resolves a perfectly
 	# axis-aligned sphere column purely vertically -- the stack extrudes
 	# upward forever instead of toppling and rolling. Box3D happens to break
 	# that symmetry on its own, so its branch stays untouched.

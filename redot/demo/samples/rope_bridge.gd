@@ -547,8 +547,8 @@ func set_sample_size(key: String, value: float) -> void:
 		_rebuild()
 
 
-## The whole bridge is built in code, so the Redot Physics and Jolt rigs see
+## The whole bridge is built in code, so the Godot Physics and Jolt rigs see
 ## an empty scene.
 func rig_notes() -> Array:
-	return ["The bridge is built in code, so Redot Physics and Jolt rebuild "
+	return ["The bridge is built in code, so Godot Physics and Jolt rebuild "
 			+ "nothing here; their distance joints also have no taut-only limit to match."]

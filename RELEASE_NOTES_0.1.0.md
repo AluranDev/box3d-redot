@@ -36,7 +36,7 @@ The debug library is for the editor; exported games use the release library.
 - 86 interactive samples: stacks, a ragdoll, a drivable car, joints, queries,
   determinism showcases and toys.
 - 21 documented `Box3D*` classes, with in-editor documentation and gizmos.
-- Engine selector to rerun a sample on Box3D, Redot Physics or Jolt.
+- Engine selector to rerun a sample on Box3D, Godot Physics or Jolt.
 - Recording and replay timeline, stats overlay and per-phase solver profiler.
 - One addon folder for Windows and Linux; the demo is also exported for
   threaded Web.

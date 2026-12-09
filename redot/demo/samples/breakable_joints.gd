@@ -60,5 +60,5 @@ func _on_joint_threshold_exceeded(joint: Box3DJoint, _force: Vector3, _torque: V
 
 
 func rig_notes() -> Array:
-	return ["Redot Physics and Jolt joints have no force or torque threshold "
+	return ["Godot Physics and Jolt joints have no force or torque threshold "
 			+ "events, so the joints are rebuilt but never break."]

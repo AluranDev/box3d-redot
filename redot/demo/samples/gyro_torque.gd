@@ -28,20 +28,20 @@ func _ready() -> void:
 
 ## The handle is authored in the .tscn but its spin is not: a starting velocity
 ## is not a scene property, so RigExtract (which never runs _ready) rebuilt a
-## motionless handle on Redot Physics and Jolt. Publishing the spin here gives
+## motionless handle on Godot Physics and Jolt. Publishing the spin here gives
 ## both builders one source -- _ready above applies it to the Box3D body, and
 ## the rig applies it to the RigidBody3D twin.
 func rig_body_motion() -> Dictionary:
 	return {"Handle": {"angular_velocity": SPIN}}
 
 
-## Measured, not assumed: with the spin restored, Redot Physics and Jolt each
+## Measured, not assumed: with the spin restored, Godot Physics and Jolt each
 ## hold the handle's spin axis on a smooth slow drift for a full minute, while
 ## Box3D swings it through repeated inversions over the same run. Neither
 ## native server integrates the gyroscopic term, so the flip -- the entire
 ## point of the sample -- cannot appear there, and a steadily spinning handle
 ## would otherwise read as the sample simply working.
 func rig_notes() -> Array:
-	return ["Gyroscopic torque is not integrated by Redot Physics or Jolt: "
+	return ["Gyroscopic torque is not integrated by Godot Physics or Jolt: "
 			+ "the handle spins steadily instead of periodically flipping "
 			+ "(the Dzhanibekov effect this sample exists to show)."]

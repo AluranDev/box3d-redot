@@ -24,5 +24,5 @@ var camera_look_at := Vector3.ZERO
 
 
 func rig_notes() -> Array:
-	return ["Redot Physics and Jolt rebuild the two capsules with the angular "
+	return ["Godot Physics and Jolt rebuild the two capsules with the angular "
 			+ "axis locks; upstream's point, the zero inverse inertia, is Box3D's own."]

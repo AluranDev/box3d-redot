@@ -12,7 +12,7 @@ extends Control
 ## the whole physics iteration (scripts, server step, queries, message queue)
 ## and reads roughly double the real solver cost under vsync pacing, which is
 ## why common/stats_overlay.gd dropped it (see commit 9ea2692). Box3D can be
-## timed directly through get_step_time_ms(); Redot Physics and Jolt expose no
+## timed directly through get_step_time_ms(); Godot Physics and Jolt expose no
 ## solver timing at all to a running game. So the honest cross-engine numbers
 ## here are the ones that mean the same thing everywhere: frame cost and how
 ## many physics ticks per second the loop actually sustained.
