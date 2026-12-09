@@ -24,7 +24,7 @@ put('addons/box3d/box3d.gdextension',manifest.encode());
 for f in [addon/'box3d.gdextension.uid',addon/'LICENSE']:
  put('addons/box3d/'+f.name,f.read_bytes())
 for f in sorted((addon/'icons').glob('*.svg')):put('addons/box3d/icons/'+f.name,f.read_bytes())
-put('addons/box3d/README.md', b'# Box3D for Redot: Windows x86_64\n\nCopy addons/box3d into a project and restart Redot. This package contains Windows x86_64 debug and release libraries. Validated with Redot 26.4 alpha standard 9ad6bae5; release-only distribution. The debug export template is deferred.\n')
+put('addons/box3d/README.md', b'# Box3D for Redot: Windows x86_64\n\nCopy addons/box3d into a project and restart Redot. This package contains Windows x86_64 debug and release libraries. Validated with Redot 26.3 stable (Web) and 26.4 alpha standard 9ad6bae5; release-only distribution. The debug export template is deferred.\n')
 put('addons/box3d/LICENSE-redot-cpp.md',P('redot/redot-cpp/LICENSE.md').read_bytes())
 for f in sorted(P(__file__).with_name('licenses').iterdir()):
  if f.is_file():put('licenses/'+f.name,f.read_bytes())
