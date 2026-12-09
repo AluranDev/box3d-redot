@@ -25,11 +25,11 @@
 > threaded Web. Android and macOS are not included.
 
 **[Box3D](https://github.com/erincatto/box3d)**, Erin Catto's 3D rigid-body
-physics engine, embedded in **[Redot 26.4](https://redotengine.org)** as a
+physics engine, embedded in **[Redot 26.3+](https://redotengine.org)** as a
 GDExtension: drop in a `Box3DWorld`, add `Box3DBody` nodes, and simulate.
 
 <p align="center">
-  <img alt="Redot 26.4" src="https://img.shields.io/badge/Redot-26.4%20alpha-ff3b0a">
+  <img alt="Redot 26.3+" src="https://img.shields.io/badge/Redot-26.3%2B-ff3b0a">
   <img alt="Windows x86_64" src="https://img.shields.io/badge/platform-Windows%20x86__64-0078d4">
   <a href="LICENSE"><img alt="MIT license" src="https://img.shields.io/badge/license-MIT-blue"></a>
 </p>
@@ -111,8 +111,8 @@ fork stays easy to sync with upstream.
 
 **Play in the browser:** https://aluran.itch.io/box3d-redot
 
-The demo is a Redot project. Open `redot/demo/project.godot` in Redot 26.4
-alpha, let it import once, and press **F5**. It opens on the first sample; the
+The demo is a Redot project. Open `redot/demo/project.godot` in Redot 26.3
+or 26.4, let it import once, and press **F5**. It opens on the first sample; the
 **Samples** button in the top bar drops down the full list, grouped by category
 and marking the sample you are on.
 
@@ -143,19 +143,19 @@ extension is a small prebuilt library that you download and drop into a folder.
 Building it yourself is optional and covered in [Building](#building).
 
 > [!TIP]
-> **Just want to run the demo?** Install Redot 26.4 alpha from
+> **Just want to run the demo?** Install Redot 26.3 or 26.4 from
 > [redotengine.org/download](https://redotengine.org/download), download
 > `box3d-windows-addon.zip` from this repository's Releases or from the latest
 > CI package artifact, unzip it into `redot/demo/`, open
 > `redot/demo/project.godot`, and press play. The addon zip contains the
 > Windows debug and release libraries.
 
-The short version with the repository: install Redot 26.4 alpha, get this
+The short version with the repository: install Redot 26.3 or 26.4, get this
 repository, download the addon zip from Releases and unzip it into
 `redot/demo/`, open `redot/demo/project.godot`, press play. The long version:
 
 <details>
-<summary><b>Step 1: install Redot 26.4 alpha</b></summary>
+<summary><b>Step 1: install Redot 26.3 or 26.4</b></summary>
 
 Download it from [redotengine.org/download](https://redotengine.org/download).
 Redot is a single executable with no installer: unzip it and run it. The
@@ -164,8 +164,7 @@ standard build is the default; the Mono editor is validated functionally (see
 
 **The version matters.** The extension declares
 `compatibility_minimum = "26.3"`, so Redot 26.3 and newer satisfy the minimum.
-This port is validated with Redot 26.4 alpha and does not claim stable-engine
-support.
+This port is validated with Redot 26.3 stable (Web) and 26.4 alpha (desktop).
 </details>
 
 <details>
@@ -247,7 +246,7 @@ This port ships one target:
 
 | Box3D for Redot | Redot |
 | --- | --- |
-| 0.6.0 | 26.4 alpha (`compatibility_minimum = "26.3"`) |
+| 0.6.0 | 26.3 stable (Web) / 26.4 alpha (`compatibility_minimum = "26.3"`) |
 
 **2. Restart Redot.** Extensions are loaded at startup, so a project that was
 already open will not see a newly added one until you close and reopen it.
@@ -295,7 +294,7 @@ and joint.
 | Windows x86_64, Mono editor | **Validated**: 1017/86 with debug and release DLL; known `EditorSettings` import diagnostic |
 | Windows x86_64, debug export | Deferred (no debug export template shipped) |
 | Linux x86_64 | Build and package validated; editor/export validation pending |
-| Web (threaded) | Demo exported; itch.io hosting provides COOP/COEP |
+| Web (threaded) | **Validated on Redot 26.3 stable** with the dlink web template; itch.io provides COOP/COEP |
 | macOS, Android | Deferred |
 
 The debug DLL is included in the addon and is used by the editor. What is not
@@ -341,7 +340,7 @@ py -3 -m SCons platform=windows arch=x86_64 target=template_release
 ```
 
 The libraries are written to `demo/addons/box3d/bin/`. Open `demo/` in Redot
-26.4 alpha and press play.
+26.3 or 26.4 and press play.
 
 To use it in your own project, copy the whole `demo/addons/box3d/` folder into
 your project's `addons/` folder. The manifest's paths are relative to
@@ -389,6 +388,12 @@ The official export templates pack also ships dlink-enabled web templates; use
 template, the exported game stops with `GDExtension libraries are not supported
 by this engine version` even though the preset has Extensions Support enabled.
 
+The editor that writes `index.pck` and the web template must be the same engine
+version: a 26.4 pack is refused by a 26.3 engine. The validated combination is
+the 26.3 editor plus the 26.3 `web_dlink_release.zip` (or 26.4 with the 26.4
+dlink template). Some 26.3 editor builds crash on exit after the export
+finishes; the exported files are complete.
+
 If you need a template for a build that did not ship one, compile it from the
 matching Redot source:
 
@@ -403,7 +408,7 @@ The output is `bin/redot.web.template_release.wasm32.zip`.
 | What you see | What it usually means |
 | --- | --- |
 | `Box3DWorld` is not in the node list | The addon is missing, in the wrong folder, or renamed. The folder must be `addons/box3d/` next to `project.godot`, with `box3d.gdextension` and `bin/` inside it. Restart Redot after adding it. |
-| An error about the extension needing a newer version | The addon declares `compatibility_minimum = "26.3"`. Update to Redot 26.3 or newer; this port is validated with 26.4 alpha. |
+| An error about the extension needing a newer version | The addon declares `compatibility_minimum = "26.3"`. Update to Redot 26.3 or newer; this port is validated with 26.3 stable and 26.4 alpha. |
 | It works in the editor but the exported game crashes on start | The `template_release` library is missing. Export uses that one, the editor uses `template_debug`. |
 | Redot loads but every sample is empty | The project was opened before the library was added. Close the project and reopen it. |
 | A downloaded `.dll` is flagged by antivirus | Expected for unsigned binaries. Build it locally if that is a concern. |

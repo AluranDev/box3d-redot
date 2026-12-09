@@ -12,10 +12,10 @@ and geometry helpers, all as ordinary nodes.
 3. Add a node and search for `Box3DWorld`. If it is listed, you are done.
 
 This port certifies **Windows x86_64, release-only**; `bin/` contains the
-Windows debug and release libraries. Requires Redot 26.4 alpha: the addon
-declares `compatibility_minimum = "26.3"` and is validated with Redot
-`26.4.alpha.gh.9ad6bae5`. Redot 26.4 is an alpha, so this is not a
-stable-engine guarantee. Mono and other platforms are not certified.
+Windows debug and release libraries. Requires Redot 26.3+: the addon declares
+`compatibility_minimum = "26.3"` and is validated with Redot 26.3 stable (Web)
+and `26.4.alpha.gh.9ad6bae5` (desktop). Redot 26.4 is an alpha; 26.3 stable is
+the safer target. Mono and other platforms are not certified.
 
 The library the editor loads is the `template_debug` one; exported games use
 `template_release`. Both are included for Windows x86_64.

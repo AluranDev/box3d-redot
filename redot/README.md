@@ -14,11 +14,12 @@ same thing for Unity via P/Invoke.
 > **Status: very early / experimental.** Box3D itself is v0.1.0 and this binding
 > is young — expect rough edges, missing pieces, and API churn; it is **not
 > production-ready**, it's a starting point. That said, it's already fairly
-> broad: it targets **Redot 26.4 alpha** (the addon declares
-> `compatibility_minimum = "26.3"`) and covers worlds, rigid bodies, every
-> primitive shape plus convex-hull/triangle-mesh colliders, the full joint set,
-> contact/sensor events, world queries, a character controller, and live solver
-> tuning — see the roadmap below (all checked). Redot 26.4 is an alpha, so this
+> broad: it targets **Redot 26.3+** (26.3 stable and 26.4 alpha; the addon
+> declares `compatibility_minimum = "26.3"`) and covers worlds, rigid bodies,
+> every primitive shape plus convex-hull/triangle-mesh colliders, the full joint
+> set, contact/sensor events, world queries, a character controller, and live
+> solver tuning — see the roadmap below (all checked). Redot 26.4 is an alpha,
+> so 26.3 stable is the safer target.
 > is not a stable-engine guarantee. The certified delivery target is Windows
 > x86_64, release-only; Mono and other platforms are not certified.
 
@@ -215,7 +216,7 @@ func _ready() -> void:
 ## Demo
 
 [`demo/`](demo) is a **sample browser** (like Box3D's own samples app). Open
-`demo/project.godot` in Redot 26.4 alpha and press play; build the libraries
+`demo/project.godot` in Redot 26.3 or 26.4 and press play; build the libraries
 first if `demo/addons/box3d/bin/` is empty (see [Building](#building)).
 `main.tscn` is a shell with a small **Samples** dropdown menu (categorized),
 a shared fly camera, and lighting; picking a sample instances its scene from
@@ -392,7 +393,7 @@ py -3 -m SCons target=template_release
 ```
 
 The libraries are written to `demo/addons/box3d/bin/`. Open `demo/` in Redot
-26.4 alpha and press play (see [Demo](#demo) above for controls).
+26.3 or 26.4 and press play (see [Demo](#demo) above for controls).
 
 To use it in your own project, copy the whole `demo/addons/box3d/` folder into
 your project's `addons/` folder. The manifest's paths are relative to
