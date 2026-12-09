@@ -87,3 +87,8 @@ __pycache__/
 /tools/redot-port/job_process.py
 /tools/redot-port/RedotEnvironment.ps1
 /redot/tools/
+
+# itch.io page copy and description fragments (local working files only)
+/ITCH_PAGE.md
+/ITCH_DESCRIPTION.html
+/ITCH_DESCRIPTION_MODERN.html

@@ -11,15 +11,15 @@ replay, and the query and geometry helpers, all as ordinary nodes.
 2. Start (or restart) Redot. Extensions load at startup.
 3. Add a node and search for `Box3DWorld`. If it is listed, you are done.
 
-This port certifies **Windows x86_64, release-only**; the Windows package's
-`bin/` contains the Windows debug and release libraries, and the Linux package
-adds the Linux x86_64 ones. Requires Redot 26.3+: the addon declares
+This release covers **Windows x86_64 and Linux x86_64**; each addon package's
+`bin/` contains that platform's debug and release libraries. The Windows demo
+is release-only. Requires Redot 26.3+: the addon declares
 `compatibility_minimum = "26.3"` and is validated with Redot 26.3 stable (Web)
 and `26.4.alpha.gh.9ad6bae5` (desktop). Redot 26.4 is an alpha; 26.3 stable is
 the safer target. Mono and other platforms are not certified.
 
 The library the editor loads is the `template_debug` one; exported games use
-`template_release`. Both are included for Windows x86_64.
+`template_release`. Both are included for Windows and Linux x86_64.
 
 ## Project setting
 

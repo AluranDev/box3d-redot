@@ -22,9 +22,9 @@
 >
 > **Early and experimental:** Box3D itself is v0.1.0 and this binding is young.
 > Expect rough edges and API churn; it is a starting point to build on, not a
-> production dependency. The current delivery targets Windows x86_64
-> (release-only) and Linux x86_64 (addon build); the demo is also exported for
-> threaded Web. Android and macOS are not included.
+> production dependency. The current delivery covers Windows x86_64
+> (release-only demo), Linux x86_64 (addons and demo project) and threaded Web.
+> Android and macOS are not included.
 
 **[Box3D](https://github.com/erincatto/box3d)**, Erin Catto's 3D rigid-body
 physics engine, embedded in **[Redot 26.3+](https://redotengine.org)** as a
@@ -70,10 +70,11 @@ fork stays easy to sync with upstream.
   (F1 answers for the binding the way it does for a built-in node), and
   colliders and joints draw editor gizmos: a hinge shows its axis and limit
   arc before you ever press play.
-- **One addon package.** `addons/box3d/` contains the Windows x86_64 debug and
-  release libraries; the Linux package adds Linux x86_64 libraries, icons and
-  licenses. Unzip it next to your `project.godot` and restart Redot. The debug
-  library is what the editor loads; exported games use the release library.
+- **Prebuilt addons for Windows and Linux.** The Windows package carries the
+  x86_64 debug and release DLLs; the Linux package carries the x86_64 debug and
+  release `.so` libraries. Both include the manifest, icons and licenses. Unzip
+  next to your `project.godot` and restart Redot. The debug library is what the
+  editor loads; exported games use the release library.
 - **A 100-sample demo**: stacks, ragdolls, drivable vehicles, both character
   controllers, joints, queries, determinism showcases and toys, organised by
   category, with a physics-engine selector that reruns any sample on Godot
@@ -125,7 +126,7 @@ upstream changes it brings.
 
 **Play in the browser:** https://aluran.itch.io/box3d-redot
 
-**Native demo:** [v0.2.0 release](https://github.com/AluranDev/box3d-redot/releases/tag/v0.2.0) (Windows demo, Windows/Linux addons, Web ZIP).
+**Native demo:** [v0.2.0 release](https://github.com/AluranDev/box3d-redot/releases/tag/v0.2.0) (Windows demo, Linux demo project, Windows/Linux addons, Web ZIP).
 
 The demo is a Redot project. Open `redot/demo/project.godot` in Redot 26.3
 or 26.4, let it import once, and press **F5**. It opens on the first sample; the
@@ -147,9 +148,9 @@ The controls worth knowing straight away:
   **Godot Physics** or **Jolt**, which is the quickest way to see what the
   binding is actually doing.
 
-The demo runs on Windows x86_64, Linux (addon/project) and threaded Web.
-Android and macOS builds from the original binding are not part of this
-release.
+The demo runs natively on Windows x86_64 and Linux x86_64, and in the browser
+through the threaded Web build. Android and macOS builds from the original
+binding are not part of this release.
 
 ## Getting started
 
@@ -159,16 +160,18 @@ extension is a small prebuilt library that you download and drop into a folder.
 Building it yourself is optional and covered in [Building](#building).
 
 > [!TIP]
-> **Just want to run the demo?** Download `box3d-windows-demo.zip` from the
-> [v0.2.0 release](https://github.com/AluranDev/box3d-redot/releases/tag/v0.2.0),
-> unzip it and run `Demo.exe`. If you want the project source instead, install
-> Redot 26.3 or 26.4, clone this repository, download
-> `box3d-windows-addon.zip` from the same release, unzip it into `redot/demo/`,
-> open `redot/demo/project.godot`, and press play.
+> **Just want to run the demo?** Download the native build for your platform
+> from the [v0.2.0 release](https://github.com/AluranDev/box3d-redot/releases/tag/v0.2.0):
+> `box3d-windows-demo.zip` (`Demo.exe`) or `box3d-linux-demo.zip` (a Redot
+> project). You can also play the Web demo at
+> <https://aluran.itch.io/box3d-redot>. If you want to open the project source
+> instead, install Redot 26.3 or 26.4, clone this repository, download
+> `box3d-windows-addon.zip` or `box3d-linux-addon.zip` from the same release,
+> unzip it into `redot/demo/`, open `redot/demo/project.godot`, and press play.
 
 The short version with the repository: install Redot 26.3 or 26.4, get this
-repository, download `box3d-windows-addon.zip` from the
-[v0.2.0 release](https://github.com/AluranDev/box3d-redot/releases/tag/v0.2.0)
+repository, download `box3d-windows-addon.zip` or `box3d-linux-addon.zip` from
+the [v0.2.0 release](https://github.com/AluranDev/box3d-redot/releases/tag/v0.2.0)
 and unzip it into `redot/demo/`, open `redot/demo/project.godot`, press play.
 The long version:
 
@@ -202,9 +205,10 @@ or, if you do not use git, open the
 <details>
 <summary><b>Step 3: download the addon zip</b></summary>
 
-Download `box3d-windows-addon.zip` from the
+Download `box3d-windows-addon.zip` on Windows or `box3d-linux-addon.zip` on
+Linux from the
 [v0.2.0 release](https://github.com/AluranDev/box3d-redot/releases/tag/v0.2.0).
-That one file holds the Windows x86_64 debug and release libraries.
+Each file holds that platform's x86_64 debug and release libraries.
 </details>
 
 <details>
@@ -229,14 +233,19 @@ redot/demo/addons/box3d/
   LICENSE
   README.md
   bin/
+    # Windows package:
     libbox3d_redot.windows.template_debug.x86_64.dll
     libbox3d_redot.windows.template_release.x86_64.dll
+    # Linux package:
+    libbox3d_redot.linux.template_debug.x86_64.so
+    libbox3d_redot.linux.template_release.x86_64.so
   icons/
 ```
 
-**Why two DLLs?** The `template_debug` one is what the Redot editor itself
+**Why two libraries?** The `template_debug` one is what the Redot editor itself
 loads, so it is the one you need to press play. The `template_release` one is
-used when you export a finished game.
+used when you export a finished game. They are `.dll` files on Windows and
+`.so` files on Linux.
 </details>
 
 <details>
@@ -310,19 +319,21 @@ and joint.
 
 | Target | Status |
 | --- | --- |
-| Windows x86_64, standard | **Validated**; release-only distribution |
+| Windows x86_64, standard | **Validated**; the demo is release-only |
 | Windows x86_64, Mono editor | **Loads**; validated for 0.1.0, 0.2.0 suite rerun pending; known `EditorSettings` import diagnostic |
 | Windows x86_64, debug export | Deferred (no debug export template shipped) |
-| Linux x86_64 | Build and package validated; editor/export validation pending |
+| Linux x86_64 | Build and package validated; in-engine test suite pending |
 | Web (threaded) | **Validated on Redot 26.3 stable** with the dlink web template; itch.io provides COOP/COEP |
 | macOS, Android | Deferred |
 
-The debug DLL is included in the addon and is used by the editor. What is not
-shipped is a standalone debug **export** (the engine `template_debug` binary).
-Debug export remains a follow-up; Mono status is above.
+The debug library is included in the addon and is used by the editor. A
+standalone debug **export** template is not shipped (Windows debug export is
+deferred); Mono status is above.
 
-0.2.0 was validated on Redot 26.4 alpha standard (Windows x86_64): **1050/1050
-feature checks** and **100/100 samples** pass.
+0.2.0 validation: **1050/1050 feature checks** and **100/100 samples** pass on
+Redot 26.4 alpha standard (Windows x86_64). The Linux packages were built and
+package-inspected on Ubuntu 24.04; the Web demo was exported with Redot 26.3
+stable and its dlink template. The Linux in-engine suites are still pending.
 
 ## Mono
 
@@ -431,7 +442,7 @@ The output is `bin/redot.web.template_release.wasm32.zip`.
 | An error about the extension needing a newer version | The addon declares `compatibility_minimum = "26.3"`. Update to Redot 26.3 or newer; this port is validated with 26.3 stable and 26.4 alpha. |
 | It works in the editor but the exported game crashes on start | The `template_release` library is missing. Export uses that one, the editor uses `template_debug`. |
 | Redot loads but every sample is empty | The project was opened before the library was added. Close the project and reopen it. |
-| A downloaded `.dll` is flagged by antivirus | Expected for unsigned binaries. Build it locally if that is a concern. |
+| A downloaded Windows binary is flagged by antivirus | Expected for unsigned Windows binaries. Build it locally if that is a concern. |
 | `GDExtension libraries are not supported by this engine version` in the browser build | The export used the stock `web_release.zip` template, which has no dlink. Point the Web preset's Custom Template → Release at `web_dlink_release.zip` from the export templates pack (or build one with `dlink_enabled=yes`) and re-export. |
 | The Mono editor reports assembly or `EditorSettings` diagnostics | Known Mono editor diagnostic; the Box3D suites still pass. |
 

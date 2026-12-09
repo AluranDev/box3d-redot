@@ -20,9 +20,9 @@ same thing for Unity via P/Invoke.
 > primitive shape plus convex-hull/triangle-mesh colliders, the full joint set,
 > contact/sensor events, world queries, both character controllers (kinematic
 > and dynamic), and live solver tuning — see the roadmap below (all checked).
-> Redot 26.4 is an alpha, so 26.3 stable is the safer target. The certified
-> delivery target is Windows x86_64, release-only; Mono and other platforms are
-> not certified.
+> Redot 26.4 is an alpha, so 26.3 stable is the safer target. The release
+> covers Windows x86_64 and Linux x86_64, plus a threaded Web demo; Mono and
+> other platforms are not certified.
 
 ## Nodes
 
