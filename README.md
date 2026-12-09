@@ -382,17 +382,21 @@ The output is
 the demo with the **Web Threaded** preset. The exported page requires COOP/COEP
 headers for `SharedArrayBuffer`; itch.io's HTML5 host provides them.
 
-The stock Redot web export template is built **without** GDExtension support.
-Build a custom template from the matching Redot source and set the preset's
-**Custom Template → Release** to it before exporting:
+The stock `web_release.zip` template is built **without** GDExtension support.
+The official export templates pack also ships dlink-enabled web templates; use
+`web_dlink_release.zip` (threaded) or `web_dlink_nothreads_release.zip`
+(non-threaded) as the preset's **Custom Template → Release**. Without a dlink
+template, the exported game stops with `GDExtension libraries are not supported
+by this engine version` even though the preset has Extensions Support enabled.
+
+If you need a template for a build that did not ship one, compile it from the
+matching Redot source:
 
 ```sh
 scons platform=web target=template_release threads=yes dlink_enabled=yes
 ```
 
-The template lands in `bin/redot.web.template_release.wasm32.zip`. Without it,
-the exported game stops with `GDExtension libraries are not supported by this
-engine version` even though the preset has Extensions Support enabled.
+The output is `bin/redot.web.template_release.wasm32.zip`.
 
 ## If something goes wrong
 
@@ -403,7 +407,7 @@ engine version` even though the preset has Extensions Support enabled.
 | It works in the editor but the exported game crashes on start | The `template_release` library is missing. Export uses that one, the editor uses `template_debug`. |
 | Redot loads but every sample is empty | The project was opened before the library was added. Close the project and reopen it. |
 | A downloaded `.dll` is flagged by antivirus | Expected for unsigned binaries. Build it locally if that is a concern. |
-| `GDExtension libraries are not supported by this engine version` in the browser build | The stock Redot web template was built without `dlink_enabled=yes`. Build a custom web template with `scons platform=web target=template_release threads=yes dlink_enabled=yes`, set it as the Web preset's Custom Template → Release, and re-export. |
+| `GDExtension libraries are not supported by this engine version` in the browser build | The export used the stock `web_release.zip` template, which has no dlink. Point the Web preset's Custom Template → Release at `web_dlink_release.zip` from the export templates pack (or build one with `dlink_enabled=yes`) and re-export. |
 | The Mono editor reports assembly or `EditorSettings` diagnostics | Known Mono editor diagnostic; the Box3D suites still pass. |
 
 ## Credits and license
