@@ -32,6 +32,10 @@ public:
 		JOINT_SPHERICAL,
 		JOINT_WELD,
 		JOINT_WHEEL,
+		JOINT_MOVER,
+		JOINT_POGO,
+		JOINT_MOTION_LOCK,
+		JOINT_TIRE,
 	};
 
 protected:
@@ -192,11 +196,9 @@ class Box3DHingeJoint : public Box3DJoint {
 	// Radians. The angle the spring drives toward, measured like the readout
 	// below: body B relative to body A about the hinge axis.
 	double target_angle = 0.0;
-	// N·m ceiling on the pose spring's torque; 0 (the default) is the native
-	// unclamped spring. A positive value re-seats the spring onto the base
-	// class's companion motor joint (the one solver spring with a clamp) —
-	// see cap_joint_id. The spring's own off-hinge-axis components are inert:
-	// the hinge constrains those axes rigidly, so their error is always zero.
+	// N·m ceiling on the pose spring's torque; 0 (the default) is unclamped.
+	// Native since upstream c49bcc6 (b3RevoluteJointDef.maxSpringTorque); the
+	// hinge used to borrow the companion motor joint for this.
 	double max_spring_torque = 0.0;
 
 protected:
@@ -206,9 +208,7 @@ protected:
 	JointType authored_type() const override { return JOINT_REVOLUTE; }
 	void collect_type_warnings(PackedStringArray &p_warnings) const override;
 	void on_joint_created() override { apply_spring_state(); }
-	// Seats the pose spring: native (uncapped) or the companion motor joint
-	// (capped). Every spring-affecting setter routes through here so the two
-	// seats can never be half-applied.
+	// Pushes every spring setting to the live joint in one place.
 	void apply_spring_state();
 
 public:
@@ -621,6 +621,60 @@ protected:
 			const Transform3D &p_xf_a, const Transform3D &p_xf_b, const Transform3D &p_joint) override;
 	JointType authored_type() const override { return JOINT_FILTER; }
 	void collect_type_warnings(PackedStringArray &p_warnings) const override;
+};
+
+// Motion lock joint (upstream #236): restricts body_a relative to body_b (or
+// to the world when body_b is empty, the usual case) along the axes of THIS
+// node's frame. Lock any of the three linear axes; lock_angular_xy keeps only
+// rotation about the node's local Z axis (the blue gizmo arrow). Upstream
+// added it to replace per-body motion locks; it also makes 2D planar motion.
+class Box3DMotionLockJoint : public Box3DJoint {
+	GDCLASS(Box3DMotionLockJoint, Box3DJoint)
+
+	bool lock_linear_x = false;
+	bool lock_linear_y = false;
+	bool lock_linear_z = false;
+	bool lock_angular_xy = false;
+
+protected:
+	static void _bind_methods();
+	b3JointId create_specific(b3WorldId p_world, b3BodyId p_a, b3BodyId p_b,
+			const Transform3D &p_xf_a, const Transform3D &p_xf_b, const Transform3D &p_joint) override;
+	JointType authored_type() const override { return JOINT_MOTION_LOCK; }
+	void collect_type_warnings(PackedStringArray &p_warnings) const override;
+
+public:
+	void set_lock_linear_x(bool p_v);
+	bool get_lock_linear_x() const;
+	void set_lock_linear_y(bool p_v);
+	bool get_lock_linear_y() const;
+	void set_lock_linear_z(bool p_v);
+	bool get_lock_linear_z() const;
+	void set_lock_angular_xy(bool p_v);
+	bool get_lock_angular_xy() const;
+};
+
+// Mover joint (upstream #202): drives body_a's linear velocity relative to
+// body_b (or the world) toward linear_velocity with at most max_force. It is the velocity
+// half of upstream's Dynamic Mover character; on its own it is a
+// force-limited "walk at this speed" drive that still lets the body be pushed.
+class Box3DMoverJoint : public Box3DJoint {
+	GDCLASS(Box3DMoverJoint, Box3DJoint)
+
+	Vector3 linear_velocity;
+	double max_force = 1000.0;
+
+protected:
+	static void _bind_methods();
+	b3JointId create_specific(b3WorldId p_world, b3BodyId p_a, b3BodyId p_b,
+			const Transform3D &p_xf_a, const Transform3D &p_xf_b, const Transform3D &p_joint) override;
+	JointType authored_type() const override { return JOINT_MOVER; }
+
+public:
+	void set_linear_velocity(const Vector3 &p_v);
+	Vector3 get_linear_velocity() const;
+	void set_max_force(double p_v);
+	double get_max_force() const;
 };
 
 } // namespace godot

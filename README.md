@@ -4,7 +4,7 @@
 
 # Box3D for Redot
 
-**Current release:** [0.1.0](https://github.com/AluranDev/box3d-redot/releases/tag/v0.1.0) — the first public Redot release; it tracks `box3d-godot` 0.6.0.
+**Current release:** [0.2.0](https://github.com/AluranDev/box3d-redot/releases/tag/v0.2.0) — tracks `box3d-godot` 0.7.0.
 
 > **Port provenance:** This repository is a Redot port of
 > [Stink-O/box3d-godot](https://github.com/Stink-O/box3d-godot), the original
@@ -42,7 +42,8 @@ original binding to Redot. Everything Redot-specific lives in
 fork stays easy to sync with upstream.
 
 **Contents:** [Features](#features) ·
-[New in 0.6.0](#new-in-060-upstream-binding) ·
+[New in 0.7.0](#new-in-070-upstream-binding) ·
+[Changelog](redot/CHANGELOG.md) ·
 [Demo](#demo) ·
 [Getting started](#getting-started) ·
 [Your own project](#add-box3d-to-your-own-project) ·
@@ -52,12 +53,13 @@ fork stays easy to sync with upstream.
 
 ## Features
 
-- **Near-complete API parity with upstream Box3D** across 21 documented
+- **Near-complete API parity with upstream Box3D** across 24 documented
   classes: worlds; static/kinematic/dynamic bodies;
   box/sphere/capsule/cylinder/cone/convex-hull/triangle-mesh/height-field
-  colliders; nine joints (hinge, slider, distance, ball, fixed, motor, wheel,
-  parallel, filter); contact and sensor events; ray/shape/overlap queries; a
-  character controller with spring suspension; continuous collision; recording
+  colliders; eleven joints (hinge, slider, distance, ball, fixed, motor, wheel,
+  parallel, filter, motion lock, mover); contact and sensor events;
+  ray/shape/overlap queries; two character controllers (a kinematic mover
+  and a fully dynamic one); continuous collision; recording
   and replay; and live solver tuning. The gaps are deliberate and documented:
   upstream's external task-system hooks stay unbound for thread-safety, and
   the raw solver callbacks ship as the `Box3DContactRules` data table instead
@@ -70,53 +72,58 @@ fork stays easy to sync with upstream.
   release libraries; the Linux package adds Linux x86_64 libraries, icons and
   licenses. Unzip it next to your `project.godot` and restart Redot. The debug
   library is what the editor loads; exported games use the release library.
-- **An 86-sample demo**: stacks, a ragdoll, a drivable car, joints, queries,
-  determinism showcases and toys, organised by category, with a physics-engine
-  selector that reruns any sample on Godot Physics or Jolt for side-by-side
-  comparison.
+- **A 100-sample demo**: stacks, ragdolls, drivable vehicles, both character
+  controllers, joints, queries, determinism showcases and toys, organised by
+  category, with a physics-engine selector that reruns any sample on Godot
+  Physics or Jolt for side-by-side comparison.
 - **Buildable from source.** One SCons build produces the GDExtension; no
   prebuilt engine binary is required.
 
-## New in 0.6.0 (upstream binding)
+## New in 0.7.0 (upstream binding)
 
-The 0.1.0 Redot release packages upstream `box3d-godot` 0.6.0; these are the
+The 0.2.0 Redot release packages upstream `box3d-godot` 0.7.0; these are the
 upstream changes it brings.
 
-- **Old recordings no longer load.** Upstream added a world setting to the
-  snapshot and recording formats, so `.b3rec` files made with 0.5.0 or earlier
-  are refused. Record them again. This is why the version jumps to 0.6.0.
-- **Upstream synced** through Erin's solver and joint rework, contact manifold
-  fixes, and gyroscopic torque that is now skipped on near-spherical bodies.
-  The new `Box3DWorld.isotropic_inertia_tolerance` (default 0.2) sets how close
-  to a sphere a body must be for that.
-- **New bindings:**
-  - `Box3DBody`: `safety_factor`, `start_asleep`, `get_min_extent()` /
-    `get_max_extent()`, `cast_shape()` / `overlaps_shape()` with any proxy
-    plus `max_fraction` and `can_encroach`, `collide_mover()` and
-    `time_of_impact_mover()`.
-  - `Box3DWorld`: `collide_mover()` and `get_move_events()`.
-  - `Box3DCollision`: `solve_planes()` and `clip_vector()`, the character
-    plane solver on its own.
-  - `Box3DJoint.is_awake()` and `Box3DCollisionShape.get_contacts()`.
-- **`step(0)` now runs collision and events without solving**, as upstream
-  defines a zero time step. Negative, NaN and infinite steps are refused
-  instead of corrupting body positions.
-- **14 new samples:** Safety Factor, Spinning Capsule, Body Cast, Capsule
-  Plane, Mover Overlap, Breakable Joints, Card House, Arch, Ragdoll Pile,
-  Lock Mixing, Fixed Rotation, Rolling Resistance, Body Move Events and Rope
-  Bridge. Character Controller gains upstream's falling plate and tree.
-- **A refreshed demo:** a grid floor that runs to the horizon, a new UI theme,
-  Settings split into Sample, Physics, View and Tools tabs, and Rec / Replay on
-  the top bar (F2 and F3).
-- Fixes: the length scale project setting now shows without Advanced
-  Settings, and switching Compare Engines to Jolt or Godot Physics no longer
-  logs a script error on most samples.
+- **Old recordings no longer load.** Upstream bumped the snapshot and
+  recording formats when it removed per-body motion locks, so `.b3rec` files
+  made with 0.6.0 or earlier are refused. Record them again. This is why the
+  version jumps to 0.7.0.
+- **Upstream synced** to c49bcc6: the dynamic mover, motion locks as a
+  joint, mover/pogo/tire joints, ghost-collision reduction on meshes, the
+  pull-model task API, vehicle tech and many fixes.
+- **`Box3DDynamicCharacter`**, upstream's new character controller: a real
+  dynamic capsule body that walks on a pogo spring, so it climbs steps,
+  rides platforms, gets pushed and pushes back. Set `move_input`, call
+  `jump()`.
+- **New joints:** `Box3DMotionLockJoint` (lock a body to the world or another
+  body along chosen axes, including 2D motion) and `Box3DMoverJoint` (drive a
+  body to a target velocity with a force cap).
+- **Body locks changed underneath.** `lock_linear_*` / `lock_angular_*` keep
+  working, but Box3D now implements them as fixed rotation plus a motion lock
+  joint. Linear locks now hold a position (the old ones only stopped
+  velocity), and locking exactly one rotation axis is no longer supported
+  (it warns and is ignored).
+- `Box3DHingeJoint.max_spring_torque` now uses Box3D's own spring cap
+  instead of a hidden helper joint.
+- `Box3DCollision.collide_triangle_and_hull()` ignores `triangle_flags`
+  (upstream dropped them).
+- **14 new samples:** Dynamic Mover (upstream's full playground for the new
+  character), Raycast Vehicle, Motion Lock Joint, Locked Joints, Far Motion
+  Lock, Translation Locked Platform, Spherical Motor Frame, Bollard Twist
+  Spring, Hinge Joint Motors, Bricard Linkage, Turning Platform, Rolling
+  Deck, Bullet Thin Plate and Wedged Sphere. The demo now has 100 samples.
+- **Smoother motion on fast screens.** Labels, wheels, ropes and debug lines
+  in the demo no longer trail a ghost behind the bodies they follow on
+  120 Hz+ displays, and the demo's physics jitter fix is off as Redot
+  advises with interpolation. `Box3DWorld` now warns in the Scene dock when a
+  project's settings would make bodies judder, and the addon README explains
+  the fix for your own followers.
 
 ## Demo
 
 **Play in the browser:** https://aluran.itch.io/box3d-redot
 
-**Native demo:** [v0.1.0 release](https://github.com/AluranDev/box3d-redot/releases/tag/v0.1.0) (Windows demo, Windows/Linux addons, Web ZIP).
+**Native demo:** [v0.2.0 release](https://github.com/AluranDev/box3d-redot/releases/tag/v0.2.0) (Windows demo, Windows/Linux addons, Web ZIP).
 
 The demo is a Redot project. Open `redot/demo/project.godot` in Redot 26.3
 or 26.4, let it import once, and press **F5**. It opens on the first sample; the
@@ -151,7 +158,7 @@ Building it yourself is optional and covered in [Building](#building).
 
 > [!TIP]
 > **Just want to run the demo?** Download `box3d-windows-demo.zip` from the
-> [v0.1.0 release](https://github.com/AluranDev/box3d-redot/releases/tag/v0.1.0),
+> [v0.2.0 release](https://github.com/AluranDev/box3d-redot/releases/tag/v0.2.0),
 > unzip it and run `Demo.exe`. If you want the project source instead, install
 > Redot 26.3 or 26.4, clone this repository, download
 > `box3d-windows-addon.zip` from the same release, unzip it into `redot/demo/`,
@@ -159,7 +166,7 @@ Building it yourself is optional and covered in [Building](#building).
 
 The short version with the repository: install Redot 26.3 or 26.4, get this
 repository, download `box3d-windows-addon.zip` from the
-[v0.1.0 release](https://github.com/AluranDev/box3d-redot/releases/tag/v0.1.0)
+[v0.2.0 release](https://github.com/AluranDev/box3d-redot/releases/tag/v0.2.0)
 and unzip it into `redot/demo/`, open `redot/demo/project.godot`, press play.
 The long version:
 
@@ -194,7 +201,7 @@ or, if you do not use git, open the
 <summary><b>Step 3: download the addon zip</b></summary>
 
 Download `box3d-windows-addon.zip` from the
-[v0.1.0 release](https://github.com/AluranDev/box3d-redot/releases/tag/v0.1.0).
+[v0.2.0 release](https://github.com/AluranDev/box3d-redot/releases/tag/v0.2.0).
 That one file holds the Windows x86_64 debug and release libraries.
 </details>
 
@@ -248,7 +255,7 @@ steps.
 **1. Unzip the addon zip next to your `project.godot`**, so that your project
 contains `addons/box3d/`. Download `box3d-windows-addon.zip` (or
 `box3d-linux-addon.zip`) from the
-[v0.1.0 release](https://github.com/AluranDev/box3d-redot/releases/tag/v0.1.0).
+[v0.2.0 release](https://github.com/AluranDev/box3d-redot/releases/tag/v0.2.0).
 (Or copy `redot/demo/addons/box3d/` from the repository, which is the same
 folder.) The manifest's paths are relative to `res://addons/box3d/`, so the
 folder must keep that name and nothing needs editing.
@@ -257,7 +264,7 @@ This release ships:
 
 | Box3D for Redot | Redot |
 | --- | --- |
-| 0.1.0 (binding 0.6.0) | 26.3 stable (Web) / 26.4 alpha (`compatibility_minimum = "26.3"`) |
+| 0.2.0 (binding 0.7.0) | 26.3 stable (Web) / 26.4 alpha (`compatibility_minimum = "26.3"`) |
 
 **2. Restart Redot.** Extensions are loaded at startup, so a project that was
 already open will not see a newly added one until you close and reopen it.
@@ -302,7 +309,7 @@ and joint.
 | Target | Status |
 | --- | --- |
 | Windows x86_64, standard | **Validated**; release-only distribution |
-| Windows x86_64, Mono editor | **Validated**: 1017/86 with debug and release DLL; known `EditorSettings` import diagnostic |
+| Windows x86_64, Mono editor | **Loads**; validated for 0.1.0, 0.2.0 suite rerun pending; known `EditorSettings` import diagnostic |
 | Windows x86_64, debug export | Deferred (no debug export template shipped) |
 | Linux x86_64 | Build and package validated; editor/export validation pending |
 | Web (threaded) | **Validated on Redot 26.3 stable** with the dlink web template; itch.io provides COOP/COEP |
@@ -310,19 +317,19 @@ and joint.
 
 The debug DLL is included in the addon and is used by the editor. What is not
 shipped is a standalone debug **export** (the engine `template_debug` binary).
-Debug export remains a follow-up; the Mono editor validation is included above.
+Debug export remains a follow-up; Mono status is above.
+
+0.2.0 was validated on Redot 26.4 alpha standard (Windows x86_64): **1050/1050
+feature checks** and **100/100 samples** pass.
 
 ## Mono
 
-The native GDExtension loads in the Redot Mono editor. Validation on Redot
-26.4 alpha Mono `26.4.alpha.mono.gh.9ad6bae57`:
-
-- `features`: 1017/1017 PASS.
-- `samples`: 86/86 PASS.
-- Same counts with the debug DLL and with the release DLL forced as the
-  editor library.
-- Import succeeds, but the Mono editor emits an `EditorSettings` diagnostic
-  during import. It is editor-level and does not fail the Box3D suites.
+The native GDExtension loads in the Redot Mono editor. The 0.1.0 release was
+validated on Redot 26.4 alpha Mono `26.4.alpha.mono.gh.9ad6bae57`: 1017/1017
+feature checks and 86/86 samples, with both the debug and the release DLL.
+The 0.2.0 suites have not been rerun under Mono yet; they pass in the standard
+editor. Import still emits an editor-level `EditorSettings` diagnostic, which
+does not fail the Box3D suites.
 
 ## Building
 

@@ -50,6 +50,7 @@ Box3DWorld::~Box3DWorld() {
 	if (b3World_IsValid(world_id)) {
 		b3DestroyWorld(world_id);
 		world_id = b3_nullWorldId;
+		lock_ground_id = b3_nullBodyId;
 	}
 }
 
@@ -255,8 +256,8 @@ Dictionary Box3DWorld::get_counters() const {
 	}
 	d["colorCounts"] = colors;
 	PackedInt32Array manifolds;
-	manifolds.resize(B3_CONTACT_MANIFOLD_COUNT_BUCKETS);
-	for (int i = 0; i < B3_CONTACT_MANIFOLD_COUNT_BUCKETS; i++) {
+	manifolds.resize(B3_MAX_MANIFOLDS);
+	for (int i = 0; i < B3_MAX_MANIFOLDS; i++) {
 		manifolds.set(i, c.manifoldCounts[i]);
 	}
 	d["manifoldCounts"] = manifolds;
@@ -520,6 +521,27 @@ PackedStringArray Box3DWorld::_get_configuration_warnings() const {
 			break;
 		}
 	}
+	// Smooth motion. Bodies move in physics ticks (60 Hz by default); without
+	// physics interpolation every moving body is drawn tick-stepped, which on
+	// a 120 Hz+ screen reads as judder and a ghost trailing the motion. With
+	// it on, a non-zero jitter fix skews tick timing and brings the hops back.
+	if (ProjectSettings *ps = ProjectSettings::get_singleton()) {
+		const bool interp = (bool)ps->get_setting("physics/common/physics_interpolation", false);
+		const double jitter = (double)ps->get_setting("physics/common/physics_jitter_fix", 0.5);
+		if (!interp) {
+			warnings.push_back(
+					"Physics interpolation is off, so moving bodies are drawn in 60 Hz "
+					"steps and look juddery or ghosted on high refresh rate screens.\n"
+					"Turn on Project Settings > Physics > Common > Physics Interpolation "
+					"(and set Physics Jitter Fix to 0).");
+		} else if (jitter > 0.0) {
+			warnings.push_back(
+					"Physics Jitter Fix is not 0 while physics interpolation is on. It "
+					"skews physics tick timing, so moving bodies hop and leave ghost "
+					"trails on high refresh rate screens.\nSet Project Settings > "
+					"Physics > Common > Physics Jitter Fix to 0.");
+		}
+	}
 	if (!auto_step) {
 		warnings.push_back(
 				"Auto Step is off, so this world never advances on its own and the "
@@ -541,6 +563,16 @@ b3WorldId Box3DWorld::get_world_id() {
 	ensure_world();
 	join_async_step();
 	return world_id;
+}
+
+b3BodyId Box3DWorld::get_lock_ground() {
+	b3WorldId wid = get_world_id();
+	if (!b3Body_IsValid(lock_ground_id) || b3Body_GetWorld(lock_ground_id).index1 != wid.index1 || b3Body_GetWorld(lock_ground_id).generation != wid.generation) {
+		b3BodyDef def = b3DefaultBodyDef();
+		def.name = "lock ground";
+		lock_ground_id = b3CreateBody(wid, &def);
+	}
+	return lock_ground_id;
 }
 
 bool Box3DWorld::is_world_alive() const {
@@ -972,6 +1004,7 @@ void Box3DWorld::_notification(int p_what) {
 				b3DestroyWorld(world_id);
 			}
 			world_id = b3_nullWorldId;
+			lock_ground_id = b3_nullBodyId;
 			bodies.clear();
 		} break;
 		case NOTIFICATION_PHYSICS_PROCESS: {

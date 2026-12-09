@@ -31,6 +31,8 @@ class MeshInstance3D;
 // simulation for kinematic bodies. Attach a MeshInstance3D child for visuals.
 class Box3DBody : public Node3D {
 	GDCLASS(Box3DBody, Node3D)
+	// Builds on body_live() and the body id from inside the physics tick.
+	friend class Box3DDynamicCharacter;
 
 public:
 	enum BodyType {
@@ -253,6 +255,10 @@ private:
 	bool lock_angular_x = false;
 	bool lock_angular_y = false;
 	bool lock_angular_z = false;
+	// The b3MotionLockJoint that carries the linear locks and the
+	// single-free-axis rotation lock; all three angular locks become
+	// b3BodyDef.fixedRotation instead. Null when nothing needs a joint.
+	b3JointId lock_joint_id = b3_nullJointId;
 	uint32_t collision_layer = 1;
 	uint32_t collision_mask = 0xFFFFFFFFu;
 	// b3Filter.categoryBits / maskBits are 64 bits wide; Redot's layer inspector
@@ -299,6 +305,7 @@ private:
 	// re-created. Use teleport() to move a body.
 	bool recreate_shapes();
 	void apply_motion_locks();
+	bool has_motion_lock_joint() const;
 	// The body's shape ids, straight from b3Body_GetShapes. Empty when the body
 	// is not live. The ids are only valid until the next shape change.
 	std::vector<b3ShapeId> own_shape_ids() const;

@@ -1,7 +1,7 @@
 ; Build identity. Redot ignores this section; people and scripts read it.
 [box3d]
 
-version = "0.1.0"
+version = "0.2.0"
 
 [configuration]
 
@@ -24,7 +24,7 @@ web.release.threads.wasm32 = "res://addons/box3d/bin/libbox3d_redot.web.template
 ; project rather than beside the sources -- copying bin/ into another project
 ; therefore brings the icons along with the libraries.
 ;
-; A class with no entry here inherits its parent's icon, which is why the nine
+; A class with no entry here inherits its parent's icon, which is why the eleven
 ; concrete joint types each get one rather than falling back to Box3DJoint.
 [icons]
 
@@ -32,6 +32,7 @@ Box3DWorld = "res://addons/box3d/icons/Box3DWorld.svg"
 Box3DBody = "res://addons/box3d/icons/Box3DBody.svg"
 Box3DCollisionShape = "res://addons/box3d/icons/Box3DCollisionShape.svg"
 Box3DCharacterBody = "res://addons/box3d/icons/Box3DCharacterBody.svg"
+Box3DDynamicCharacter = "res://addons/box3d/icons/Box3DDynamicCharacter.svg"
 Box3DMultiMeshRenderer = "res://addons/box3d/icons/Box3DMultiMeshRenderer.svg"
 Box3DJoint = "res://addons/box3d/icons/Box3DJoint.svg"
 Box3DHingeJoint = "res://addons/box3d/icons/Box3DHingeJoint.svg"
@@ -43,6 +44,8 @@ Box3DMotorJoint = "res://addons/box3d/icons/Box3DMotorJoint.svg"
 Box3DWheelJoint = "res://addons/box3d/icons/Box3DWheelJoint.svg"
 Box3DParallelJoint = "res://addons/box3d/icons/Box3DParallelJoint.svg"
 Box3DFilterJoint = "res://addons/box3d/icons/Box3DFilterJoint.svg"
+Box3DMotionLockJoint = "res://addons/box3d/icons/Box3DMotionLockJoint.svg"
+Box3DMoverJoint = "res://addons/box3d/icons/Box3DMoverJoint.svg"
 ; The two static utility classes. They are never placed in a scene, so these
 ; only ever show in the class reference and in script autocompletion.
 Box3DGeometry = "res://addons/box3d/icons/Box3DGeometry.svg"

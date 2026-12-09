@@ -13,15 +13,16 @@ same thing for Unity via P/Invoke.
 
 > **Status: very early / experimental.** Box3D itself is v0.1.0 and this binding
 > is young — expect rough edges, missing pieces, and API churn; it is **not
-> production-ready**, it's a starting point. That said, it's already fairly
-> broad: it targets **Redot 26.3+** (26.3 stable and 26.4 alpha; the addon
-> declares `compatibility_minimum = "26.3"`) and covers worlds, rigid bodies,
-> every primitive shape plus convex-hull/triangle-mesh colliders, the full joint
-> set, contact/sensor events, world queries, a character controller, and live
-> solver tuning — see the roadmap below (all checked). Redot 26.4 is an alpha,
-> so 26.3 stable is the safer target.
-> is not a stable-engine guarantee. The certified delivery target is Windows
-> x86_64, release-only; Mono and other platforms are not certified.
+> production-ready**, it's a starting point. This release tracks
+> `box3d-godot` 0.7.0. That said, it's already fairly broad: it targets
+> **Redot 26.3+** (26.3 stable and 26.4 alpha; the addon declares
+> `compatibility_minimum = "26.3"`) and covers worlds, rigid bodies, every
+> primitive shape plus convex-hull/triangle-mesh colliders, the full joint set,
+> contact/sensor events, world queries, both character controllers (kinematic
+> and dynamic), and live solver tuning — see the roadmap below (all checked).
+> Redot 26.4 is an alpha, so 26.3 stable is the safer target. The certified
+> delivery target is Windows x86_64, release-only; Mono and other platforms are
+> not certified.
 
 ## Nodes
 
@@ -30,8 +31,9 @@ same thing for Unity via P/Invoke.
 | `Box3DWorld` | `Node3D` | Owns a Box3D simulation. Steps automatically every physics frame. |
 | `Box3DBody` | `Node3D` | A rigid body simulated by the nearest `Box3DWorld` ancestor. |
 | `Box3DCharacterBody` | `Node3D` | A kinematic capsule controller with `move_and_slide`. See [Character controller](#character-controller). |
+| `Box3DDynamicCharacter` | `Box3DBody` | A character that is a real dynamic capsule on a pogo spring: climbs steps, rides platforms, gets pushed. Set `move_input`, call `jump()`. See [Character controller](#character-controller). |
 | `Box3DCollisionShape` | `Node3D` | An extra shape for a compound `Box3DBody` (add as a child). |
-| `Box3DHingeJoint`, `Box3DSliderJoint`, `Box3DDistanceJoint`, `Box3DBallJoint`, `Box3DFixedJoint`, `Box3DMotorJoint`, `Box3DWheelJoint`, `Box3DParallelJoint`, `Box3DFilterJoint` | `Node3D` | Constraints connecting two bodies. See [Joints](#joints). |
+| `Box3DHingeJoint`, `Box3DSliderJoint`, `Box3DDistanceJoint`, `Box3DBallJoint`, `Box3DFixedJoint`, `Box3DMotorJoint`, `Box3DWheelJoint`, `Box3DParallelJoint`, `Box3DFilterJoint`, `Box3DMotionLockJoint`, `Box3DMoverJoint` | `Node3D` | Constraints connecting two bodies. See [Joints](#joints). |
 
 A `Box3DBody` finds the closest `Box3DWorld` above it in the tree, so you just
 nest bodies (with a `MeshInstance3D` child for visuals) under a world.
@@ -166,6 +168,8 @@ alignment on local Z.
 | `Box3DWheelJoint` | A vehicle wheel: `body_b` (the wheel) rides a suspension spring along the node's local Y and spins about its local Z (the axle), with an optional spin motor and spring steering. | `suspension_*` (spring + travel limits), `spin_motor_*`, `steering_*` (target angle, spring, limits), `get_spin_speed()`, `get_steering_angle()` |
 | `Box3DParallelJoint` | A spring keeping the two bodies' joint-frame Z axes parallel — point the node's Z up (and leave `body_b` empty) to hold a body upright while it yaws freely. | `spring_hertz`, `spring_damping`, `max_torque` (0 = unlimited) |
 | `Box3DFilterJoint` | Stops `body_a` and `body_b` colliding with each other, and nothing else: no constraint, the case layers and masks cannot express. Both bodies are required. | `body_a`, `body_b` |
+| `Box3DMotionLockJoint` | Holds `body_a` to the world (or `body_b`) along the node's chosen linear axes. `lock_angular_xy` leaves only local-Z rotation, which is how a 3D body is kept to 2D motion. | `lock_linear_x/y/z`, `lock_angular_xy` |
+| `Box3DMoverJoint` | Drives `body_a` toward a target linear velocity relative to `body_b` (or the world), using at most `max_force`. Rotation is left alone. | `linear_velocity`, `max_force` |
 
 All share `body_a`, `body_b`, and `collide_connected`. Drive targets — motor
 speeds, the wheel joint's spin/steering targets and tuning, distance length —
@@ -191,6 +195,18 @@ func _physics_process(delta):
 `move_and_slide(velocity, delta)` moves the capsule by `velocity * delta`,
 sliding it along and stopping it at world geometry (via `b3World_CollideMover`
 + `b3SolvePlanes`), and returns the actual resulting velocity.
+
+`Box3DDynamicCharacter` is the other option: a dynamic capsule body (it
+extends `Box3DBody`) driven by Box3D's mover and pogo joints, so it is part
+of the simulation, pushes and is pushed:
+
+```gdscript
+func _physics_process(_delta):
+    var input := Input.get_vector("left", "right", "forward", "back")
+    $Box3DDynamicCharacter.move_input = Vector3(input.x, 0.0, input.y)
+    if Input.is_action_just_pressed("jump"):
+        $Box3DDynamicCharacter.jump()
+```
 
 ## Quick start (GDScript)
 
@@ -420,7 +436,9 @@ your project's `addons/` folder. The manifest's paths are relative to
 - [x] Sensor / trigger volumes (`is_sensor` + `area_entered` / `area_exited`)
 - [x] Continuous collision (bullets) & fast-rotation flags
 - [x] Motion locks (freeze position / rotation per axis)
+- [x] Motion-lock and mover joints (`Box3DMotionLockJoint`, `Box3DMoverJoint`)
 - [x] Character controller (capsule mover, `move_and_slide`)
+- [x] Dynamic character (`Box3DDynamicCharacter`, mover + pogo spring)
 - [x] World queries (shape cast, overlap, explode)
 - [x] Ball joint cone & twist limits
 - [x] Motor joint
