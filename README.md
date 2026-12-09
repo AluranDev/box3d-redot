@@ -35,7 +35,7 @@ GDExtension: drop in a `Box3DWorld`, add `Box3DBody` nodes, and simulate.
   <a href="https://github.com/AluranDev/box3d-redot/releases/tag/v0.2.0"><img alt="release v0.2.0" src="https://img.shields.io/badge/release-v0.2.0-e85d04"></a>
   <img alt="Windows x86_64" src="https://img.shields.io/badge/platform-Windows%20x86__64-0078d4">
   <a href="https://aluran.itch.io/box3d-redot"><img alt="itch.io play in browser" src="https://img.shields.io/badge/itch.io-play%20in%20browser-fa5c5c?logo=itch.io&logoColor=white"></a>
-  <a href="https://github.com/AluranDev/box3d-redot/discussions"><img alt="GitHub discussions" src="https://img.shields.io/badge/GitHub-discussions-181717?logo=github"></a>
+  <a href="https://github.com/AluranDev/box3d-redot"><img alt="GitHub" src="https://img.shields.io/badge/GitHub-source-181717?logo=github"></a>
   <a href="LICENSE"><img alt="MIT license" src="https://img.shields.io/badge/license-MIT-blue"></a>
 </p>
 
