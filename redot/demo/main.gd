@@ -369,7 +369,7 @@ static func category_of(sample_name: String) -> String:
 ## never reflows the popup, and the count is there because a submenu hides how
 ## much is behind it.
 static func menu_category_label(category: String, current: bool) -> String:
-	return "%s%s  (%d)" % ["Ã¢â‚¬Â¢  " if current else "   ", category, SAMPLES[category].size()]
+	return "%s%s  (%d)" % ["•  " if current else "   ", category, SAMPLES[category].size()]
 
 ## Which solver runs the samples. Box3D is the default and the tested path; the
 ## native engines exist so the same shell -- same menu, camera, tools, reset --
@@ -898,7 +898,7 @@ func _on_engine_selected(index: int) -> void:
 func _restart_with_engine(id: String) -> void:
 	_restarting = true
 	_engine_option.disabled = true
-	_info.text = "Switching to %s   Ã‚Â·   restarting the demo..." % ENGINE_TITLES[id]
+	_info.text = "Switching to %s   ·   restarting the demo..." % ENGINE_TITLES[id]
 	_info.add_theme_color_override("font_color", ShellTheme.ACCENT_TEXT)
 	_info_flash_id += 1  # nothing should overwrite that message now
 	# Order matters: a platform that cannot relaunch must not be left holding an
@@ -1043,7 +1043,7 @@ func _update_engine_note() -> void:
 	if not _native_notes.is_empty():
 		parts.append("%d port note%s" % [_native_notes.size(),
 				"" if _native_notes.size() == 1 else "s"])
-	_engine_note.text = "   Ã‚Â·   ".join(parts)
+	_engine_note.text = "   ·   ".join(parts)
 	_engine_note.tooltip_text = "\n".join(PackedStringArray(_native_notes))
 	_engine_note.modulate = Color(1, 0.45, 0.4) if _engine_alert != "" else Color(1, 0.8, 0.4)
 	_engine_note.visible = true
@@ -1249,7 +1249,7 @@ func _refresh_touch_headers() -> void:
 		var head: Button = _touch_sections[category]["head"]
 		head.text = "%s %s%s (%d)" % [
 			"v" if head.button_pressed else ">",
-			"Ã¢â‚¬Â¢ " if category == current_cat else "",
+			"• " if category == current_cat else "",
 			category,
 			SAMPLES[category].size(),
 		]
@@ -2201,7 +2201,7 @@ func _enter_replay(path: String) -> void:
 	# that silently failed to enter replay would otherwise look like a run that
 	# entered it and drew nothing.
 	print("[shell] replaying %s (%d frames)" % [path, bar.get_frame_count()])
-	_flash_info("Replaying %s   Ã‚Â·   Close returns to the sample" % path.get_file())
+	_flash_info("Replaying %s   ·   Close returns to the sample" % path.get_file())
 
 
 ## THE CAMERA IS NEVER WRITTEN TO BY REPLAY -- a deliberate deviation from
@@ -2425,7 +2425,7 @@ func _on_set_start_view() -> void:
 	# Authoring helper: the same pose as a scene-file line, ready to paste onto
 	# a sample's CameraStart node in the editor to ship it in the repo.
 	DisplayServer.clipboard_set("transform = " + var_to_str(xform))
-	_flash_info("Start view saved for %s   Ã‚Â·   transform also copied to clipboard" % _current_name)
+	_flash_info("Start view saved for %s   ·   transform also copied to clipboard" % _current_name)
 
 
 func _on_clear_start_view() -> void:
@@ -2454,11 +2454,11 @@ func _flash_info(msg: String) -> void:
 func _show_controls_hint() -> void:
 	_info.remove_theme_color_override("font_color")
 	if _touch != null:
-		_info.text = "%s      Stick: move   Ã‚Â·   Drag: look   Ã‚Â·   Touch a body: grab   Ã‚Â·   Two fingers: zoom / pan" % _current_name
+		_info.text = "%s      Stick: move   ·   Drag: look   ·   Touch a body: grab   ·   Two fingers: zoom / pan" % _current_name
 	else:
 		# Last on the line, so a narrow bar trims the recorder keys first.
-		var keys := "   Ã‚Â·   F2: record   Ã‚Â·   F3: replay" if _recording_available else ""
-		_info.text = "%s      Right-click: fly (WASD / Q E, Shift boost)   Ã‚Â·   Left-drag: grab (scroll: reel)   Ã‚Â·   Hold F: charge shot%s" % [_current_name, keys]
+		var keys := "   ·   F2: record   ·   F3: replay" if _recording_available else ""
+		_info.text = "%s      Right-click: fly (WASD / Q E, Shift boost)   ·   Left-drag: grab (scroll: reel)   ·   Hold F: charge shot%s" % [_current_name, keys]
 
 
 func _on_contact_hertz_changed(value: float) -> void:
