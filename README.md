@@ -1,5 +1,5 @@
 <p align="center">
-  <img alt="Box3D for Redot" width="480" src="redot/branding/icon.svg">
+  <img alt="Redot engine logo" width="180" src="redot/branding/redot-logo-512.png">
 </p>
 
 # Box3D for Redot
