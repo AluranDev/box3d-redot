@@ -4,6 +4,8 @@
 
 # Box3D for Redot
 
+**Current release:** [0.1.0](https://github.com/AluranDev/box3d-redot/releases/tag/v0.1.0) — the first public Redot release; it tracks `box3d-godot` 0.6.0.
+
 > **Port provenance:** This repository is a Redot port of
 > [Stink-O/box3d-godot](https://github.com/Stink-O/box3d-godot), the original
 > Godot GDExtension binding by Stink-O. That project is a fork of
@@ -40,7 +42,7 @@ original binding to Redot. Everything Redot-specific lives in
 fork stays easy to sync with upstream.
 
 **Contents:** [Features](#features) ·
-[New in 0.6.0](#new-in-060) ·
+[New in 0.6.0](#new-in-060-upstream-binding) ·
 [Demo](#demo) ·
 [Getting started](#getting-started) ·
 [Your own project](#add-box3d-to-your-own-project) ·
@@ -75,7 +77,10 @@ fork stays easy to sync with upstream.
 - **Buildable from source.** One SCons build produces the GDExtension; no
   prebuilt engine binary is required.
 
-## New in 0.6.0
+## New in 0.6.0 (upstream binding)
+
+The 0.1.0 Redot release packages upstream `box3d-godot` 0.6.0; these are the
+upstream changes it brings.
 
 - **Old recordings no longer load.** Upstream added a world setting to the
   snapshot and recording formats, so `.b3rec` files made with 0.5.0 or earlier
@@ -111,6 +116,8 @@ fork stays easy to sync with upstream.
 
 **Play in the browser:** https://aluran.itch.io/box3d-redot
 
+**Native demo:** [v0.1.0 release](https://github.com/AluranDev/box3d-redot/releases/tag/v0.1.0) (Windows demo, Windows/Linux addons, Web ZIP).
+
 The demo is a Redot project. Open `redot/demo/project.godot` in Redot 26.3
 or 26.4, let it import once, and press **F5**. It opens on the first sample; the
 **Samples** button in the top bar drops down the full list, grouped by category
@@ -143,16 +150,18 @@ extension is a small prebuilt library that you download and drop into a folder.
 Building it yourself is optional and covered in [Building](#building).
 
 > [!TIP]
-> **Just want to run the demo?** Install Redot 26.3 or 26.4 from
-> [redotengine.org/download](https://redotengine.org/download), download
-> `box3d-windows-addon.zip` from this repository's Releases or from the latest
-> CI package artifact, unzip it into `redot/demo/`, open
-> `redot/demo/project.godot`, and press play. The addon zip contains the
-> Windows debug and release libraries.
+> **Just want to run the demo?** Download `box3d-windows-demo.zip` from the
+> [v0.1.0 release](https://github.com/AluranDev/box3d-redot/releases/tag/v0.1.0),
+> unzip it and run `Demo.exe`. If you want the project source instead, install
+> Redot 26.3 or 26.4, clone this repository, download
+> `box3d-windows-addon.zip` from the same release, unzip it into `redot/demo/`,
+> open `redot/demo/project.godot`, and press play.
 
 The short version with the repository: install Redot 26.3 or 26.4, get this
-repository, download the addon zip from Releases and unzip it into
-`redot/demo/`, open `redot/demo/project.godot`, press play. The long version:
+repository, download `box3d-windows-addon.zip` from the
+[v0.1.0 release](https://github.com/AluranDev/box3d-redot/releases/tag/v0.1.0)
+and unzip it into `redot/demo/`, open `redot/demo/project.godot`, press play.
+The long version:
 
 <details>
 <summary><b>Step 1: install Redot 26.3 or 26.4</b></summary>
@@ -184,9 +193,9 @@ or, if you do not use git, open the
 <details>
 <summary><b>Step 3: download the addon zip</b></summary>
 
-Go to this repository's Releases or the latest CI package artifact, open the
-newest one and look for `box3d-windows-addon.zip`. That one file holds the
-Windows x86_64 debug and release libraries.
+Download `box3d-windows-addon.zip` from the
+[v0.1.0 release](https://github.com/AluranDev/box3d-redot/releases/tag/v0.1.0).
+That one file holds the Windows x86_64 debug and release libraries.
 </details>
 
 <details>
@@ -237,16 +246,18 @@ Once the demo runs, using the extension in a project of your own is three
 steps.
 
 **1. Unzip the addon zip next to your `project.godot`**, so that your project
-contains `addons/box3d/`. (Or copy `redot/demo/addons/box3d/` from the
-repository, which is the same folder.) The manifest's paths are relative to
-`res://addons/box3d/`, so the folder must keep that name and nothing needs
-editing.
+contains `addons/box3d/`. Download `box3d-windows-addon.zip` (or
+`box3d-linux-addon.zip`) from the
+[v0.1.0 release](https://github.com/AluranDev/box3d-redot/releases/tag/v0.1.0).
+(Or copy `redot/demo/addons/box3d/` from the repository, which is the same
+folder.) The manifest's paths are relative to `res://addons/box3d/`, so the
+folder must keep that name and nothing needs editing.
 
-This port ships one target:
+This release ships:
 
 | Box3D for Redot | Redot |
 | --- | --- |
-| 0.6.0 | 26.3 stable (Web) / 26.4 alpha (`compatibility_minimum = "26.3"`) |
+| 0.1.0 (binding 0.6.0) | 26.3 stable (Web) / 26.4 alpha (`compatibility_minimum = "26.3"`) |
 
 **2. Restart Redot.** Extensions are loaded at startup, so a project that was
 already open will not see a newly added one until you close and reopen it.

@@ -15,6 +15,14 @@ First public release of the Redot port of Stink-O's Box3D GDExtension. It tracks
 
 `SHA256SUMS.txt` contains the checksums for every file.
 
+## Install the addon
+
+1. Download `box3d-windows-addon.zip` (or `box3d-linux-addon.zip`).
+2. Unzip it so `addons/box3d/` sits next to your `project.godot`.
+3. Restart Redot. `Box3DWorld` appears in the Add Node dialog.
+
+The debug library is for the editor; exported games use the release library.
+
 ## Requirements
 
 - Redot **26.3+**: validated with Redot 26.3 stable (Web) and 26.4 alpha
